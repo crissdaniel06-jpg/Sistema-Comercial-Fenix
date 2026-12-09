@@ -1,0 +1,150 @@
+@startuml Modelo_Conceptual_Sistema_Comercial_Fenix
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+hide circle
+hide methods
+
+title Modelo Conceptual - Sistema Comercial Fénix (Productos Electrónicos)
+
+package "Seguridad y Acceso" #EBF5FB {
+  class Usuario {
+    nombreUsuario
+    nombreCompleto
+    correo
+    rol
+    estado
+  }
+}
+
+package "Módulo de Compras" #FEF9E7 {
+  class Proveedor {
+    ruc
+    razonSocial
+    direccion
+    telefono
+    correo
+    estado
+  }
+  class Compra {
+    numeroOrden
+    fechaEmision
+    fechaRecepcion
+    subtotal
+    impuesto
+    total
+    estado
+  }
+  class DetalleCompra {
+    cantidad
+    costoUnitario
+    subtotal
+  }
+}
+
+package "Módulo de Inventario" #EAFAF1 {
+  class Categoria {
+    nombre
+    descripcion
+  }
+  class Producto {
+    codigoSKU
+    nombre
+    marca
+    modelo
+    descripcion
+    unidadMedida
+    mesesGarantia
+    precioCosto
+    precioVenta
+    stockActual
+    stockMinimo
+    gravaIVA
+    estado
+  }
+  class MovimientoInventario {
+    fecha
+    tipoMovimiento
+    cantidad
+    stockAnterior
+    stockPosterior
+    motivo
+  }
+}
+
+package "Módulo de Ventas" #F5EEF8 {
+  class Cliente {
+    identificacion
+    tipoIdentificacion
+    nombreRazonSocial
+    direccion
+    telefono
+    correo
+    estado
+  }
+  class Venta {
+    numeroVenta
+    fecha
+    subtotal
+    descuento
+    impuesto
+    total
+    estado
+  }
+  class DetalleVenta {
+    cantidad
+    numeroSerie
+    precioUnitario
+    descuentoLinea
+    subtotal
+  }
+}
+
+package "Módulo de Facturación" #FDEDEC {
+  class Factura {
+    numeroSecuencial
+    fechaEmision
+    subtotalGravado
+    subtotalCero
+    descuentoTotal
+    iva
+    total
+    estado
+    motivoAnulacion
+  }
+  class Pago {
+    fechaPago
+    formaPago
+    monto
+    referencia
+  }
+}
+
+' === Relaciones internas Inventario ===
+Categoria "1" -- "0..*" Producto : clasifica >
+Producto "1" -- "0..*" MovimientoInventario : registra >
+
+' === Relaciones Compras e integración con Inventario ===
+Proveedor "1" -- "0..*" Compra : suministra >
+Compra "1" *-- "1..*" DetalleCompra : contiene >
+DetalleCompra "0..*" -- "1" Producto : ingresa >
+Compra "0..1" -- "0..*" MovimientoInventario : genera entrada >
+
+' === Relaciones Ventas e integración con Inventario ===
+Cliente "1" -- "0..*" Venta : realiza >
+Venta "1" *-- "1..*" DetalleVenta : incluye >
+DetalleVenta "0..*" -- "1" Producto : egresa >
+Venta "0..1" -- "0..*" MovimientoInventario : genera salida >
+
+' === Relaciones Facturación e integración con Ventas ===
+Venta "1" -- "0..1" Factura : origina >
+Factura "1" *-- "1..*" Pago : se liquida con >
+
+' === Trazabilidad transversal con Usuario ===
+Usuario "1" -- "0..*" Compra : gestiona >
+Usuario "1" -- "0..*" MovimientoInventario : autoriza >
+Usuario "1" -- "0..*" Venta : registra >
+Usuario "1" -- "0..*" Factura : emite >
+
+@enduml

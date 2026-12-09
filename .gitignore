@@ -1,0 +1,14 @@
+# Archivos temporales de compilación y ejecución
+build/
+target/
+*.class
+*.db
+facturas_pdf/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Plantillas originales sin llenar (se suben los documentos completados de Sprint 2)
+scrum_sprint2/originales/
