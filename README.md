@@ -45,6 +45,13 @@ Sistema-Comercial-Fenix/
 ---
 
 ### 📁 `sprint_3/` — Base en Supabase (PostgreSQL + Storage + RLS) y Diseño Didáctico en NetBeans Java (`11/12/2026` – `16/12/2026`)
+- **Rotación de Roles:** PO: *Diego Cevallos* · SM: *Joan Castro* · Developers: *Christopher Valarezo, Matias Ulloa, Isaac Andrango, Mathew Cañizares*.
+- **Documentación Scrum completa (`sprint_3/documentacion_scrum/`):**
+  - [01_P01_Roles_Sprint3.docx](sprint_3/documentacion_scrum/01_P01_Roles_Sprint3.docx)
+  - [03_P03_Product_Backlog_Sprint3.docx](sprint_3/documentacion_scrum/03_P03_Product_Backlog_Sprint3.docx)
+  - [04_P04_Sprint_Backlog_Sprint3.docx](sprint_3/documentacion_scrum/04_P04_Sprint_Backlog_Sprint3.docx)
+  - [05_P05_Sprint_Planning_Sprint3.docx](sprint_3/documentacion_scrum/05_P05_Sprint_Planning_Sprint3.docx)
+  - [06_P06_Daily_Scrums_Sprint3.docx](sprint_3/documentacion_scrum/06_P06_Daily_Scrums_Sprint3.docx)
 - **Base de datos en la nube (`sprint_3/supabase/`):** Migración completa a **Supabase PostgreSQL** (`sistema-comercial-fenix`), bucket **Supabase Storage** (`productos-imagenes`), políticas **Row Level Security (RLS)** y funciones transaccionales **ACID** (`confirmar_venta_y_facturar`, `registrar_pago_factura`, `recibir_orden_compra`, `anular_venta_y_devolver_stock`, `registrar_ajuste_inventario`).
 - **Aplicación Java Swing lista para Apache NetBeans (`sprint_3/sistema_netbeans_java/`):**
   - Proyecto Maven puro en Java 17 (**0 dependencias externas**, listo para `File → Open Project` en NetBeans).
