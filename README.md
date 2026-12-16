@@ -1,6 +1,6 @@
 # Sistema Comercial Fénix — Productos Electrónicos
 
-Plataforma comercial modular para la gestión de **Inventario, Compras, Ventas y Facturación** de productos electrónicos, desarrollada bajo marco ágil **Scrum** para la carrera de **Ingeniería en Sistemas de Información** de la **Pontificia Universidad Católica del Ecuador (PUCE)**.
+Aplicación comercial modular para la gestión de **Inventario, Compras, Ventas y Facturación** de productos electrónicos, desarrollada en **Java Swing (Apache NetBeans)** bajo arquitectura en 3 capas (**GUI – DP – MD**) y marco ágil **Scrum** para la carrera de **Ingeniería en Sistemas de Información** de la **Pontificia Universidad Católica del Ecuador (PUCE)**.
 
 - **Equipo:** Equipo Helldivers 6 (`Christopher Valarezo`, `Matias Ulloa`, `Isaac Andrango`, `Mathew Cañizares`, `Diego Cevallos`, `Joan Castro`)
 - **Cliente / Docente:** Pablo Marcillo
@@ -13,8 +13,8 @@ Plataforma comercial modular para la gestión de **Inventario, Compras, Ventas y
 ```text
 Sistema-Comercial-Fenix/
 ├── sprint_1/                         # Análisis, RF/RNF y Modelo Conceptual
-├── sprint_2/                         # Documentación Scrum Sprint 2 + App Escritorio Java (SQLite)
-└── sprint_3/                         # Base en Supabase (PostgreSQL + Storage + RLS) + Portal Web Admin/Cliente
+├── sprint_2/                         # Documentación Scrum Sprint 2 + App NetBeans Java (SQLite local)
+└── sprint_3/                         # Base en Supabase (PostgreSQL + Storage + RLS) + App NetBeans Java colorida (Admin / Cliente)
 ```
 
 ---
@@ -30,7 +30,7 @@ Sistema-Comercial-Fenix/
 
 ---
 
-### 📁 `sprint_2/` — Ventas, Confirmación Atómica y App Escritorio Java (`05/12/2026` – `10/12/2026`)
+### 📁 `sprint_2/` — Ventas, Confirmación Atómica y App Java SQLite (`05/12/2026` – `10/12/2026`)
 - **Sprint Goal:** Implementar registro de ventas con clientes activos, descuentos y números de serie, y confirmación atómica con descuento automático de stock y kárdex (`HU-03` y `HU-04`, 13 pts / 45 h reales).
 - **Rotación de Roles:** PO: *Isaac Andrango* · SM: *Mathew Cañizares* · Developers: *Christopher Valarezo, Matias Ulloa, Diego Cevallos, Joan Castro*.
 - **Entregables en `sprint_2/documentacion_scrum/`:**
@@ -40,31 +40,30 @@ Sistema-Comercial-Fenix/
   - [05_P05_Sprint_Planning_Sprint2.docx](sprint_2/documentacion_scrum/05_P05_Sprint_Planning_Sprint2.docx)
   - [06_P06_Daily_Scrums_Sprint2.docx](sprint_2/documentacion_scrum/06_P06_Daily_Scrums_Sprint2.docx)
 - **Sistema de escritorio en `sprint_2/sistema_escritorio_java/`:**
-  - Aplicación Java Swing (3 capas GUI–DP–MD) con SQLite: `SistemaComercialFenix.jar`, `ejecutar.bat`, `pom.xml`, `lib/` y `src/`.
+  - Versión inicial en Java Swing + SQLite (`SistemaComercialFenix.jar`, `ejecutar.bat`, `pom.xml`, `lib/`, `src/`).
 
 ---
 
-### 📁 `sprint_3/` — Base en la Nube (Supabase), Portal Web Colorido (Admin / Cliente) y Gestión de Imágenes (`11/12/2026` – `16/12/2026`)
-- **Enfoque:** Migración de la base de datos a **Supabase PostgreSQL** (`sistema-comercial-fenix`), creación de **Supabase Storage** (`productos-imagenes`) para fotos de productos exclusivas de Administrador, políticas **Row Level Security (RLS)**, funciones transaccionales **ACID** (`confirmar_venta_y_facturar`, `registrar_pago_factura`, `recibir_orden_compra`, `anular_venta_y_devolver_stock`, `registrar_ajuste_inventario`) y un **Portal Web moderno** dividido en:
-  1. **Página de Inicio / Acceso (`sprint_3/web/index.html`):** Vista previa del catálogo en vivo, acceso diferenciado por rol y registro de nuevos clientes.
-  2. **Portal Administrador (`sprint_3/web/admin.html`):** CRUD completo de Productos Electrónicos + **subida de imágenes (solo Admin)**, Categorías, Kárdex/Ajustes, Compras/Proveedores, Ventas/Clientes, Facturación/PDF y Configuración de IVA.
-  3. **Portal Cliente (`sprint_3/web/cliente.html`):** Tienda electrónica visual con filtros y stock en tiempo real, carrito con cálculo automático de IVA, confirmación atómica de compra con emisión de factura secuencial (`001-001-000000001`), pagos y descarga/impresión de comprobante PDF.
+### 📁 `sprint_3/` — Base en Supabase (PostgreSQL + Storage + RLS) y Diseño Didáctico en NetBeans Java (`11/12/2026` – `16/12/2026`)
+- **Base de datos en la nube (`sprint_3/supabase/`):** Migración completa a **Supabase PostgreSQL** (`sistema-comercial-fenix`), bucket **Supabase Storage** (`productos-imagenes`), políticas **Row Level Security (RLS)** y funciones transaccionales **ACID** (`confirmar_venta_y_facturar`, `registrar_pago_factura`, `recibir_orden_compra`, `anular_venta_y_devolver_stock`, `registrar_ajuste_inventario`).
+- **Aplicación Java Swing lista para Apache NetBeans (`sprint_3/sistema_netbeans_java/`):**
+  - Proyecto Maven puro en Java 17 (**0 dependencias externas**, listo para `File → Open Project` en NetBeans).
+  - **Pantalla Previa de Bienvenida (`PortalInicioFrame`):** Diseño colorido y didáctico paso a paso para elegir **Portal Administrador** o **Portal Cliente** (incluye creación de nuevas cuentas cliente `@gmail.com`).
+  - **Ventana Administrador (`AdminFrame`):** Dashboard con tarjetas KPI degradadas, CRUD de productos electrónicos + **subida de imágenes desde PC a Supabase Storage (exclusivo Admin)**, Categorías, Kárdex/Ajustes, Compras/Proveedores, Ventas/Clientes, Facturación + PDF nativo y Configuración de IVA.
+  - **Ventana Cliente (`ClienteFrame`):** Tienda visual de productos electrónicos en tarjetas con fotos reales, filtros por categoría, carrito con validación de stock y cálculo automático de IVA, emisión automática de factura secuencial, registro de pagos, descarga de PDF y gestión de perfil propio.
 
-#### Cómo ejecutar el Portal Web (Sprint 3)
-Haz doble clic en [`sprint_3/iniciar_sprint3.bat`](sprint_3/iniciar_sprint3.bat) o ejecuta:
-```bash
-cd sprint_3/web
-python -m http.server 5500
-```
-Luego abre `http://localhost:5500`.
+#### Cómo ejecutar la versión Sprint 3 (NetBeans / JAR)
+1. **En Apache NetBeans:** `File → Open Project` → selecciona la carpeta `sprint_3/sistema_netbeans_java` → pulsa **Run (F6)**.
+2. **Directo en Windows:** haz doble clic en [`sprint_3/sistema_netbeans_java/ejecutar_sprint3.bat`](sprint_3/sistema_netbeans_java/ejecutar_sprint3.bat) o ejecuta:
+   ```bash
+   java -jar sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.jar
+   ```
 
 #### Cuentas de Acceso (Supabase Auth)
-| Rol | Correo | Contraseña | Portal |
+| Rol | Correo | Contraseña | Ventana |
 |---|---|---|---|
-| **Administrador** | `admin@fenix.com` | `admin123` | `admin.html` (CRUD completo + subir imágenes) |
-| **Cliente** | `diego@gmail.com` | `cliente123` | `cliente.html` (Tienda, carrito, pagos y facturas PDF) |
-
-*(También puedes registrar cualquier nueva cuenta de cliente con correo `@gmail.com` desde la pantalla inicial).*
+| **Administrador** | `admin@fenix.com` | `admin123` | `AdminFrame` (CRUD completo + subir imágenes) |
+| **Cliente** | `diego@gmail.com` | `cliente123` | `ClienteFrame` (Tienda, carrito, pagos y facturas PDF) |
 
 ---
 
