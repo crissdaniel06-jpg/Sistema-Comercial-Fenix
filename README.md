@@ -13,10 +13,14 @@ Aplicación comercial modular para la gestión de **Inventario, Compras, Ventas 
 ```text
 Sistema-Comercial-Fenix/
 ├── README.md
-├── sprint_1/                                     # Anexo 1: Plantilla grupal, 5 Scrum Sprint 1 y Modelo Conceptual
-│   ├── plantilla_proyecto_grupal.docx
-│   ├── plantilla_proyecto_grupal.pdf
+├── sprint_1/                                     # Anexo 1: Documentación Sprint 1 y Modelo Conceptual
 │   ├── documentacion_scrum/
+│   │   ├── plantilla_proyecto_grupal.pdf
+│   │   ├── 01_P01_Roles_Sprint1.docx
+│   │   ├── 03_P03_Product_Backlog_Sprint1.docx
+│   │   ├── 04_P04_Sprint_Backlog_Sprint1.docx
+│   │   ├── 05_P05_Sprint_Planning_Sprint1.docx
+│   │   └── 06_P06_Daily_Scrums_Sprint1.docx
 │   ├── modelo_conceptual_fenix.png
 │   └── modelo_conceptual_fenix.puml
 │
@@ -27,16 +31,14 @@ Sistema-Comercial-Fenix/
 │   │   ├── 04_P04_Sprint_Backlog_Sprint2.docx
 │   │   ├── 05_P05_Sprint_Planning_Sprint2.docx
 │   │   └── 06_P06_Daily_Scrums_Sprint2.docx
-│   └── sistema_escritorio_java/                  # Versión inicial Java Swing + SQLite
+│   └── sistema_escritorio_java/                  # Código Java + SQLite y paquete SistemaComercialFenix_Sprint2.zip
 │
-└── sprint_3/                                     # Anexo 3: Informe Final, Scrum Sprint 3, UML, Supabase y App NetBeans
+└── sprint_3/                                     # Anexo 3: Informe Final, Archivos Sprint 3, Presentación, Supabase y App NetBeans
     ├── plantilla_proyecto_grupal_sprint3.pdf     # Informe final consolidado del proyecto grupal
-    ├── Archivos Sprint 3/                        # Entregables finales en PDF (Scrum Sprint 3 + Informe)
-    ├── documentacion_scrum/                      # Formatos editables (.docx) Scrum Sprint 3
-    ├── documentacion_tecnica/                    # Secciones 5.3 (29 Casos de Uso) y 9 (Implementación)
-    ├── diagramas_uml/                            # 17 diagramas PlantUML (Conceptual, Casos de Uso, Clases, Secuencia, Paquetes)
+    ├── Presentacion_Sistema_Comercial_Fenix.pptx # Presentación ejecutiva final (Sprints 1, 2 y 3)
+    ├── Archivos Sprint 3/                        # Entrega oficial del Sprint 3 (01_P01, 03_P03..06_P06 + Informe PDF)
     ├── supabase/                                 # Script SQL del esquema, RLS, vistas y funciones RPC ACID
-    └── sistema_netbeans_java/                    # Proyecto NetBeans Java 17 (0 dependencias) + JAR ejecutable
+    └── sistema_netbeans_java/                    # Proyecto NetBeans Java 17 (0 dependencias) + ZIP y JAR ejecutable
 ```
 
 ---
@@ -49,7 +51,7 @@ En el **Anexo 1** se establecen las bases funcionales, el alcance y el modelado 
 
 | Archivo / Carpeta en `sprint_1/` | Qué contiene |
 | :--- | :--- |
-| [plantilla_proyecto_grupal.docx](sprint_1/plantilla_proyecto_grupal.docx) y [plantilla_proyecto_grupal.pdf](sprint_1/plantilla_proyecto_grupal.pdf) | Documento oficial del proyecto grupal entregado en el Sprint 1 (antecedentes, motivación, alcance, exclusiones, requisitos y modelo conceptual). |
+| [plantilla_proyecto_grupal.pdf](sprint_1/documentacion_scrum/plantilla_proyecto_grupal.pdf) | Documento oficial del proyecto grupal entregado en el Sprint 1 (antecedentes, motivación, alcance, exclusiones, requisitos y modelo conceptual). |
 | [01_P01_Roles_Sprint1.docx](sprint_1/documentacion_scrum/01_P01_Roles_Sprint1.docx) | Definición inicial de roles del Sprint 1 (PO: *Christopher Valarezo*, SM: *Matias Ulloa*, Developers: *Isaac, Mathew, Diego, Joan*) y calendario. |
 | [03_P03_Product_Backlog_Sprint1.docx](sprint_1/documentacion_scrum/03_P03_Product_Backlog_Sprint1.docx) | Product Backlog inicial (`v1.0`) con las 5 historias prioritarias y cierre de `HU-01` y `HU-02` del Sprint 1. |
 | [04_P04_Sprint_Backlog_Sprint1.docx](sprint_1/documentacion_scrum/04_P04_Sprint_Backlog_Sprint1.docx) | Desglose de tareas del Sprint 1 (`HU-01` y `HU-02`) con responsables, cierre y 41 horas reales registradas. |
@@ -70,24 +72,21 @@ En el **Anexo 2** se conserva toda la gestión Scrum del Sprint 2 junto con la p
 | [04_P04_Sprint_Backlog_Sprint2.docx](sprint_2/documentacion_scrum/04_P04_Sprint_Backlog_Sprint2.docx) | Desglose de tareas técnicas del Sprint 2 (`HU-03` y `HU-04`: ventas con clientes activos, números de serie y descuento atómico de inventario), responsables y seguimiento de horas. |
 | [05_P05_Sprint_Planning_Sprint2.docx](sprint_2/documentacion_scrum/05_P05_Sprint_Planning_Sprint2.docx) | Acta de planificación del Sprint 2, objetivo del sprint (Sprint Goal), capacidad del equipo y Definition of Done. |
 | [06_P06_Daily_Scrums_Sprint2.docx](sprint_2/documentacion_scrum/06_P06_Daily_Scrums_Sprint2.docx) | Registro de seguimiento diario (qué se hizo, qué sigue e impedimentos) durante la semana del Sprint 2. |
-| [`sistema_escritorio_java/`](sprint_2/sistema_escritorio_java/) | Primera versión ejecutable en Java Swing + SQLite local (`SistemaComercialFenix.jar`, `ejecutar.bat`, `pom.xml`, librerías JDBC en `lib/` y código fuente en `src/`). |
+| [`sistema_escritorio_java/`](sprint_2/sistema_escritorio_java/) | Primera versión en Java Swing + SQLite local (`SistemaComercialFenix_Sprint2.zip` listo para descargar y ejecutar con `lib/` incluido, `ejecutar.bat`, `pom.xml` y código fuente en `src/`). |
 
 ---
 
 ### Anexo 3 — `sprint_3/` (`11/12/2026` – `16/12/2026`)
-En el **Anexo 3** se entrega el producto final completo: migración de la base de datos a **Supabase en la nube** (PostgreSQL + Auth + RLS + Storage), separación en **Portal Administrador** y **Portal Cliente** en NetBeans Java Swing, subida de imágenes de productos (exclusiva para administrador), facturación PDF, todos los diagramas UML y el informe grupal final.
+En el **Anexo 3** se entrega el producto final completo: migración de la base de datos a **Supabase en la nube** (PostgreSQL + Auth + RLS + Storage), separación en **Portal Administrador** y **Portal Cliente** en NetBeans Java Swing, subida de imágenes de productos (exclusiva para administrador), facturación PDF, todos los diagramas UML incluidos en el informe grupal final y la presentación ejecutiva.
 - **Rotación de roles:** PO: *Diego Cevallos* · SM: *Joan Castro* · Developers: *Christopher Valarezo, Matias Ulloa, Isaac Andrango, Mathew Cañizares*.
 
 | Archivo / Carpeta en `sprint_3/` | Qué contiene |
 | :--- | :--- |
 | [plantilla_proyecto_grupal_sprint3.pdf](sprint_3/plantilla_proyecto_grupal_sprint3.pdf) | Informe final consolidado del proyecto grupal (secciones 1 a 12: antecedentes, motivación, alcance, 29 RF y 10 RNF actualizados, modelo conceptual, casos de uso general/detallado y 29 especificaciones, diagramas de clases, secuencia y paquetes, implementación con capturas y código fuente, conclusiones, recomendaciones y referencias APA). |
-| [`Archivos Sprint 3/`](sprint_3/Archivos%20Sprint%203/) | Carpeta con la entrega oficial en PDF del Sprint 3: `03_P03_Product_Backlog_Sprint3.pdf`, `04_P04_Sprint_Backlog_Sprint3.pdf`, `05_P05_Sprint_Planning_Sprint3.pdf`, `06_P06_Daily_Scrums_Sprint3.pdf` y `plantilla_proyecto_grupal_sprint3.pdf`. |
-| [`documentacion_scrum/`](sprint_3/documentacion_scrum/) | Versiones editables en Word (`.docx`) de los 5 artefactos Scrum del Sprint 3: Roles (`01_P01`), Product Backlog (`03_P03`), Sprint Backlog (`04_P04`), Sprint Planning (`05_P05`) y Daily Scrums (`06_P06`). |
-| [`documentacion_tecnica/`](sprint_3/documentacion_tecnica/) | [5_3_Especificacion_Casos_De_Uso.docx](sprint_3/documentacion_tecnica/5_3_Especificacion_Casos_De_Uso.docx) con las 29 fichas completas de casos de uso y [9_Implementacion.docx](sprint_3/documentacion_tecnica/9_Implementacion.docx) con estándares de codificación, mensajería, guía de pantallas y el código fuente completo por capas. |
-| [`diagramas_uml/`](sprint_3/diagramas_uml/) | Los 17 archivos fuente en PlantUML (`.puml`): modelo conceptual actualizado a 13 entidades, casos de uso nivel general (`RF1`–`RF7`) y detallados por módulo, diagramas de clases (`GUI – DP – MD`), 7 diagramas de secuencia y diagrama de paquetes. |
-| [`supabase/schema_fenix_supabase.sql`](sprint_3/supabase/schema_fenix_supabase.sql) | Script SQL completo de la base de datos en Supabase: 13 tablas relacionales, 2 vistas seguras, 7 funciones RPC transaccionales ACID, políticas Row Level Security (RLS) y configuración del bucket `productos-imagenes`. |
-| [`sistema_netbeans_java/`](sprint_3/sistema_netbeans_java/) | Proyecto final de Apache NetBeans en Java 17 (0 dependencias externas), código fuente limpio por capas `GUI – DP – MD`, lanzador `ejecutar_sprint3.bat` y el ejecutable `SistemaComercialFenix_Sprint3.jar` listo para correr desde cualquier red con internet. |
+| [`Archivos Sprint 3/`](sprint_3/Archivos%20Sprint%203/) | Carpeta con la entrega oficial completa del Sprint 3: `01_P01_Roles_Sprint3.docx`, `03_P03_Product_Backlog_Sprint3.pdf`, `04_P04_Sprint_Backlog_Sprint3.pdf`, `05_P05_Sprint_Planning_Sprint3.pdf`, `06_P06_Daily_Scrums_Sprint3.pdf` y `plantilla_proyecto_grupal_sprint3.pdf`. |
 | [Presentacion_Sistema_Comercial_Fenix.pptx](sprint_3/Presentacion_Sistema_Comercial_Fenix.pptx) | Presentación ejecutiva en PowerPoint (12 diapositivas) resumiendo los 3 Sprints, metodología Scrum, rotación de roles, arquitectura `GUI – DP – MD`, Supabase y conclusiones. |
+| [`supabase/schema_fenix_supabase.sql`](sprint_3/supabase/schema_fenix_supabase.sql) | Script SQL completo de la base de datos en Supabase: 13 tablas relacionales, 2 vistas seguras, 7 funciones RPC transaccionales ACID, políticas Row Level Security (RLS) y configuración del bucket `productos-imagenes`. |
+| [`sistema_netbeans_java/`](sprint_3/sistema_netbeans_java/) | Proyecto final de Apache NetBeans en Java 17 (0 dependencias externas), código fuente limpio por capas `GUI – DP – MD`, lanzador `ejecutar_sprint3.bat` y paquete ejecutable `SistemaComercialFenix_Sprint3.zip` / `.jar` listo para correr desde cualquier red con internet. |
 
 ---
 
@@ -116,44 +115,17 @@ El esquema SQL está documentado en [schema_fenix_supabase.sql](sprint_3/supabas
 
 ---
 
-## Diagramas UML en PlantUML (`sprint_3/diagramas_uml/`)
-
-Todos los diagramas del informe están versionados en código fuente `.puml`:
-
-- **4. Modelo Conceptual actualizado (13 entidades, sin `C` de clase):**
-  - [4_modelo_conceptual_actualizado.puml](sprint_3/diagramas_uml/4_modelo_conceptual_actualizado.puml)
-- **5. Diagramas de Casos de Uso (29 `RF-*`):**
-  - Nivel General (`RF1`–`RF7`): [5_1_casos_uso_general.puml](sprint_3/diagramas_uml/5_1_casos_uso_general.puml)
-  - Nivel Detallado — Inventario y Compras: [5_2_1_detallado_inventario_compras.puml](sprint_3/diagramas_uml/5_2_1_detallado_inventario_compras.puml)
-  - Nivel Detallado — Ventas, Facturación y Seguridad (Admin): [5_2_2_detallado_ventas_facturacion_admin.puml](sprint_3/diagramas_uml/5_2_2_detallado_ventas_facturacion_admin.puml)
-  - Nivel Detallado — Portal Cliente: [5_2_3_detallado_portal_cliente.puml](sprint_3/diagramas_uml/5_2_3_detallado_portal_cliente.puml)
-- **6. Diagramas de Clases (`GUI – DP – MD`):**
-  - Estructura general: [6_1_diagrama_clases_general.puml](sprint_3/diagramas_uml/6_1_diagrama_clases_general.puml)
-  - Por capa: [6_2_1_capa_gui.puml](sprint_3/diagramas_uml/6_2_1_capa_gui.puml) · [6_2_2_capa_dp.puml](sprint_3/diagramas_uml/6_2_2_capa_dp.puml) · [6_2_3_capa_md.puml](sprint_3/diagramas_uml/6_2_3_capa_md.puml)
-- **7. Diagramas de Secuencia (`GUI -> DP -> MD`):**
-  - [7_1_secuencia_autenticacion.puml](sprint_3/diagramas_uml/7_1_secuencia_autenticacion.puml) *(Inicio de sesión y roles)*
-  - [7_2_secuencia_producto_imagen.puml](sprint_3/diagramas_uml/7_2_secuencia_producto_imagen.puml) *(CRUD producto + subida de imagen)*
-  - [7_3_secuencia_ajuste_kardex.puml](sprint_3/diagramas_uml/7_3_secuencia_ajuste_kardex.puml) *(Ajuste manual y Kárdex)*
-  - [7_4_secuencia_compras_recepcion.puml](sprint_3/diagramas_uml/7_4_secuencia_compras_recepcion.puml) *(Emitir y recibir orden de compra)*
-  - [7_5_secuencia_venta_facturacion.puml](sprint_3/diagramas_uml/7_5_secuencia_venta_facturacion.puml) *(Venta, descuento de stock y factura secuencial)*
-  - [7_6_secuencia_anulacion_venta.puml](sprint_3/diagramas_uml/7_6_secuencia_anulacion_venta.puml) *(Anulación y devolución de stock)*
-  - [7_7_secuencia_pago_pdf.puml](sprint_3/diagramas_uml/7_7_secuencia_pago_pdf.puml) *(Registro de pago y exportación PDF)*
-- **8. Diagrama de Paquetes:**
-  - [8_diagrama_paquetes.puml](sprint_3/diagramas_uml/8_diagrama_paquetes.puml)
-
----
-
 ## Cómo Ejecutar el Sistema (Cualquier Red con Internet)
 
 El sistema funciona desde **cualquier computadora con Java 17+ y conexión a internet** (no requiere instalar PostgreSQL ni librerías adicionales):
 
-1. **Directo desde el ejecutable `.zip` / `.jar` (recomendado `.zip` para evitar bloqueos de Chrome/Edge sobre archivos `.jar`):**
-   - **Sprint 3 (Supabase en la nube — versión final):** Descarga [`SistemaComercialFenix_Sprint3.zip`](https://github.com/crissdaniel06-jpg/Sistema-Comercial-Fenix/raw/main/sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.zip), descomprime y haz doble clic en `SistemaComercialFenix_Sprint3.jar` o `ejecutar_sprint3.bat` (o ejecuta `java -jar SistemaComercialFenix_Sprint3.jar`).
-   - **Sprint 2 (SQLite local autocontenido):** Descarga [`SistemaComercialFenix_Sprint2.zip`](https://github.com/crissdaniel06-jpg/Sistema-Comercial-Fenix/raw/main/sprint_2/sistema_escritorio_java/SistemaComercialFenix_Sprint2.zip), descomprime y haz doble clic en `SistemaComercialFenix.jar` o `ejecutar.bat`.
+1. **Directo desde el paquete `.zip` (recomendado para evitar bloqueos de Chrome/Edge sobre archivos `.jar`):**
+   - **Sprint 3 (Supabase en la nube — versión final):** Descarga [`SistemaComercialFenix_Sprint3.zip`](https://github.com/crissdaniel06-jpg/Sistema-Comercial-Fenix/raw/main/sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.zip), descomprime y haz doble clic en `SistemaComercialFenix_Sprint3.jar` o `ejecutar_sprint3.bat`.
+   - **Sprint 2 (SQLite local con `lib/` incluido):** Descarga [`SistemaComercialFenix_Sprint2.zip`](https://github.com/crissdaniel06-jpg/Sistema-Comercial-Fenix/raw/main/sprint_2/sistema_escritorio_java/SistemaComercialFenix_Sprint2.zip), descomprime y haz doble clic en `SistemaComercialFenix.jar` o `ejecutar.bat`.
 2. **Desde Apache NetBeans:**
    `File → Open Project` → selecciona la carpeta `sprint_3/sistema_netbeans_java` → presiona **Run (F6)**.
 
-### Credenciales de Prueba (Supabase Auth)
+### Credenciales de Prueba (Supabase Auth — Sprint 3)
 
 | Portal / Rol | Correo | Contraseña | Permisos |
 | :--- | :--- | :--- | :--- |
