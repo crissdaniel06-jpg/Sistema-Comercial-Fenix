@@ -13,8 +13,10 @@ Aplicación comercial modular para la gestión de **Inventario, Compras, Ventas 
 ```text
 Sistema-Comercial-Fenix/
 ├── README.md
-├── sprint_1/                                     # Anexo 1: Análisis, RF/RNF y Modelo Conceptual inicial
-│   ├── Sistema_Comercial_Fenix_Sprint1.docx
+├── sprint_1/                                     # Anexo 1: Plantilla grupal, 5 Scrum Sprint 1 y Modelo Conceptual
+│   ├── plantilla_proyecto_grupal.docx
+│   ├── plantilla_proyecto_grupal.pdf
+│   ├── documentacion_scrum/
 │   ├── modelo_conceptual_fenix.png
 │   └── modelo_conceptual_fenix.puml
 │
@@ -48,7 +50,6 @@ En el **Anexo 1** se establecen las bases funcionales, el alcance y el modelado 
 | Archivo / Carpeta en `sprint_1/` | Qué contiene |
 | :--- | :--- |
 | [plantilla_proyecto_grupal.docx](sprint_1/plantilla_proyecto_grupal.docx) y [plantilla_proyecto_grupal.pdf](sprint_1/plantilla_proyecto_grupal.pdf) | Documento oficial del proyecto grupal entregado en el Sprint 1 (antecedentes, motivación, alcance, exclusiones, requisitos y modelo conceptual). |
-| [Sistema_Comercial_Fenix_Sprint1.docx](sprint_1/Sistema_Comercial_Fenix_Sprint1.docx) | Documento base del Sprint 1 con definición inicial de requisitos funcionales (`RF-*`), no funcionales (`RNF-*` bajo ISO/IEC 25010) y explicación del modelo conceptual. |
 | [01_P01_Roles_Sprint1.docx](sprint_1/documentacion_scrum/01_P01_Roles_Sprint1.docx) | Definición inicial de roles del Sprint 1 (PO: *Christopher Valarezo*, SM: *Matias Ulloa*, Developers: *Isaac, Mathew, Diego, Joan*) y calendario. |
 | [03_P03_Product_Backlog_Sprint1.docx](sprint_1/documentacion_scrum/03_P03_Product_Backlog_Sprint1.docx) | Product Backlog inicial (`v1.0`) con las 5 historias prioritarias y cierre de `HU-01` y `HU-02` del Sprint 1. |
 | [04_P04_Sprint_Backlog_Sprint1.docx](sprint_1/documentacion_scrum/04_P04_Sprint_Backlog_Sprint1.docx) | Desglose de tareas del Sprint 1 (`HU-01` y `HU-02`) con responsables, cierre y 41 horas reales registradas. |
