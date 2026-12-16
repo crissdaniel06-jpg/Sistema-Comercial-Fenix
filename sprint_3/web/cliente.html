@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda Fénix — Portal Cliente</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="client-nav">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span style="font-size:1.3rem;font-weight:800">⚡ FÉNIX TECH</span>
+      <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff">Portal Cliente</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-sm" data-ctab="ctab-tienda" style="background:rgba(255,255,255,0.22);color:#fff">🛍️ Tienda</button>
+      <button class="btn btn-sm" data-ctab="ctab-facturas" style="background:rgba(255,255,255,0.14);color:#fff">🧾 Mis Facturas</button>
+      <button class="btn btn-sm" data-ctab="ctab-perfil" style="background:rgba(255,255,255,0.14);color:#fff">👤 Mi Perfil</button>
+      <span id="lblClienteInfo" style="font-size:0.86rem;font-weight:700;margin-left:6px"></span>
+      <a id="btnVolverAdmin" href="admin.html" class="btn btn-sm btn-warm hidden">← Volver a Admin</a>
+      <button id="btnLogoutCliente" class="btn btn-sm btn-danger">Salir</button>
+    </div>
+  </header>
+
+  <main class="client-container">
+    <!-- TAB 1: TIENDA Y CARRITO -->
+    <section id="ctab-tienda" class="client-sec">
+      <div class="client-layout">
+        <div>
+          <div class="card" style="padding:16px;margin-bottom:16px;background:linear-gradient(135deg,#ffffff,#eef2ff)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div>
+                <h1 style="font-size:1.45rem;font-weight:800">Catálogo de Productos Electrónicos</h1>
+                <p style="color:var(--muted);font-size:0.88rem">Stock en tiempo real desde Supabase • Garantía oficial en todos los equipos</p>
+              </div>
+              <input id="txtBuscarTienda" type="text" placeholder="Buscar laptop, celular, Sony, Dell..." style="min-width:250px;padding:10px 14px;border-radius:12px;border:1.5px solid #c7d2fe" />
+            </div>
+            <div id="chipsCategorias" class="chip-row"></div>
+          </div>
+
+          <div id="gridTienda" class="products-grid"></div>
+        </div>
+
+        <!-- Carrito lateral -->
+        <aside class="card cart-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h2 style="font-size:1.15rem;font-weight:800">🛒 Mi Carrito</h2>
+            <span id="badgeCartCount" class="badge badge-pink">0 ítems</span>
+          </div>
+          <div id="listaCarrito" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+            <p style="color:var(--muted);font-size:0.88rem">Agrega productos electrónicos del catálogo para armar tu compra.</p>
+          </div>
+          <div style="border-top:1.5px dashed var(--border);padding-top:12px;font-size:0.9rem;display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;justify-content:space-between"><span>Subtotal Gravado IVA:</span><strong id="cSubIva">$ 0.00</strong></div>
+            <div style="display:flex;justify-content:space-between"><span>Subtotal Tarifa 0%:</span><strong id="cSubCero">$ 0.00</strong></div>
+            <div style="display:flex;justify-content:space-between"><span id="cIvaLbl">IVA (15%):</span><strong id="cIvaVal">$ 0.00</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:1.15rem;margin-top:6px;padding:10px;border-radius:10px;background:#eef2ff;color:#312e81">
+              <strong>TOTAL:</strong><strong id="cTotal">$ 0.00</strong>
+            </div>
+          </div>
+          <button id="btnConfirmarCompra" class="btn btn-primary" style="width:100%;margin-top:14px">
+            ✅ Confirmar Compra y Emitir Factura
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: MIS FACTURAS Y PAGOS -->
+    <section id="ctab-facturas" class="client-sec hidden">
+      <div class="topbar">
+        <div>
+          <h1>Mis Pedidos y Facturas</h1>
+          <p style="color:var(--muted);font-size:0.9rem">Consulta tus compras, registra tus pagos y descarga tu comprobante PDF con garantía.</p>
+        </div>
+        <button id="btnRefrescarFacturas" class="btn btn-client btn-sm">🔄 Actualizar</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>N° Factura</th><th>Fecha</th><th>Venta</th><th>Total</th><th>Pagado</th><th>Saldo</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="tblMisFacturas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: MI PERFIL -->
+    <section id="ctab-perfil" class="client-sec hidden">
+      <div class="topbar"><h1>Mi Perfil de Cliente</h1></div>
+      <div class="card" style="max-width:560px">
+        <form id="formPerfilCliente">
+          <div class="form-grid">
+            <div class="field"><label>Tipo Identificación</label><input id="pfTipo" type="text" disabled /></div>
+            <div class="field"><label>Identificación</label><input id="pfIdent" type="text" disabled /></div>
+          </div>
+          <div class="field"><label>Nombre / Razón Social</label><input id="pfNombre" type="text" required /></div>
+          <div class="field"><label>Correo</label><input id="pfCorreo" type="email" disabled /></div>
+          <div class="field"><label>Dirección</label><input id="pfDir" type="text" /></div>
+          <div class="field"><label>Teléfono</label><input id="pfTel" type="text" /></div>
+          <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PAGO CLIENTE -->
+  <div id="modalPago" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="font-size:1.2rem;font-weight:800">💳 Pagar Factura</h2>
+        <button id="btnCerrarPago" class="btn btn-sm btn-outline" type="button">✕</button>
+      </div>
+      <form id="formPagoCliente">
+        <input id="pagoFacId" type="hidden" />
+        <p id="pagoResumen" style="margin-bottom:12px;font-size:0.9rem;color:var(--muted)"></p>
+        <div class="field">
+          <label>Forma de Pago</label>
+          <select id="pagoForma">
+            <option value="TARJETA_CREDITO">Tarjeta de Crédito</option>
+            <option value="TARJETA_DEBITO">Tarjeta de Débito</option>
+            <option value="TRANSFERENCIA">Transferencia Bancaria</option>
+            <option value="EFECTIVO">Efectivo en Local</option>
+          </select>
+        </div>
+        <div class="field"><label>Monto a Pagar ($)</label><input id="pagoMonto" type="number" step="0.01" min="0.01" required /></div>
+        <div class="field"><label>Referencia / Comprobante</label><input id="pagoRef" type="text" placeholder="Ej. TRF-004521 o Visa-4242" /></div>
+        <button type="submit" class="btn btn-success" style="width:100%">Confirmar Pago</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/cliente.js"></script>
+</body>
+</html>
