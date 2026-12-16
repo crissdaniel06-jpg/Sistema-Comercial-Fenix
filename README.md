@@ -39,30 +39,48 @@ Sistema-Comercial-Fenix/
 
 ---
 
-## Evolución por Anexos / Sprints
+## Contenido Detallado de Cada Anexo (Anexo 1, Anexo 2 y Anexo 3)
 
 ### Anexo 1 — `sprint_1/` (`29/11/2026` – `04/12/2026`)
-- **Objetivo:** Definir los antecedentes, motivación, alcance, exclusiones (excluyendo Talento Humano para concentrarse en el núcleo comercial de productos electrónicos), requisitos funcionales (`RF-*`), requisitos no funcionales (`RNF-*` bajo ISO/IEC 25010) y el modelo conceptual inicial.
+En el **Anexo 1** se establecen las bases funcionales, el alcance y el modelado conceptual del sistema para una tienda de productos electrónicos (excluyendo el módulo de Talento Humano para enfocar el esfuerzo en el núcleo comercial).
 - **Rotación de roles:** PO: *Christopher Valarezo* · SM: *Matias Ulloa* · Developers: *Isaac Andrango, Mathew Cañizares, Diego Cevallos, Joan Castro*.
-- **Entregables:**
-  - [Sistema_Comercial_Fenix_Sprint1.docx](sprint_1/Sistema_Comercial_Fenix_Sprint1.docx)
-  - [modelo_conceptual_fenix.png](sprint_1/modelo_conceptual_fenix.png) y [modelo_conceptual_fenix.puml](sprint_1/modelo_conceptual_fenix.puml)
+
+| Archivo en `sprint_1/` | Qué contiene |
+| :--- | :--- |
+| [Sistema_Comercial_Fenix_Sprint1.docx](sprint_1/Sistema_Comercial_Fenix_Sprint1.docx) | Documento base del Sprint 1 con antecedentes, motivación, descripción del producto, alcance, limitaciones/exclusiones, definición inicial de requisitos funcionales (`RF-*`) y no funcionales (`RNF-*` bajo ISO/IEC 25010) y explicación del modelo conceptual. |
+| [modelo_conceptual_fenix.puml](sprint_1/modelo_conceptual_fenix.puml) | Código fuente en PlantUML del modelo conceptual inicial con las entidades de Inventario, Compras, Ventas, Facturación y Seguridad. |
+| [modelo_conceptual_fenix.png](sprint_1/modelo_conceptual_fenix.png) | Imagen renderizada del modelo conceptual inicial listo para documentación. |
+
+---
 
 ### Anexo 2 — `sprint_2/` (`05/12/2026` – `10/12/2026`)
-- **Objetivo:** Construir la primera versión funcional de escritorio en Java Swing + SQLite aplicando la arquitectura **GUI – DP – MD**, implementando catálogo electrónico, compras, registro de ventas con descuentos y números de serie, y confirmación atómica con descuento de stock y kárdex.
+En el **Anexo 2** se conserva toda la gestión Scrum del Sprint 2 junto con la primera versión funcional del sistema de escritorio en Java Swing + SQLite local bajo la arquitectura de tres capas (`GUI – DP – MD`), enfocada en el registro de ventas, validación de stock y actualización atómica del Kárdex.
 - **Rotación de roles:** PO: *Isaac Andrango* · SM: *Mathew Cañizares* · Developers: *Christopher Valarezo, Matias Ulloa, Diego Cevallos, Joan Castro*.
-- **Entregables conservados en `sprint_2/`:**
-  - Documentación Scrum Sprint 2: [01_P01_Roles_Sprint2.docx](sprint_2/documentacion_scrum/01_P01_Roles_Sprint2.docx), [03_P03_Product_Backlog_Sprint2.docx](sprint_2/documentacion_scrum/03_P03_Product_Backlog_Sprint2.docx), [04_P04_Sprint_Backlog_Sprint2.docx](sprint_2/documentacion_scrum/04_P04_Sprint_Backlog_Sprint2.docx), [05_P05_Sprint_Planning_Sprint2.docx](sprint_2/documentacion_scrum/05_P05_Sprint_Planning_Sprint2.docx), [06_P06_Daily_Scrums_Sprint2.docx](sprint_2/documentacion_scrum/06_P06_Daily_Scrums_Sprint2.docx).
-  - Sistema Java + SQLite: [`sprint_2/sistema_escritorio_java/`](sprint_2/sistema_escritorio_java/).
+
+| Archivo / Carpeta en `sprint_2/` | Qué contiene |
+| :--- | :--- |
+| [01_P01_Roles_Sprint2.docx](sprint_2/documentacion_scrum/01_P01_Roles_Sprint2.docx) | Definición del equipo, rotación de roles del Sprint 2 y calendario de entregas. |
+| [03_P03_Product_Backlog_Sprint2.docx](sprint_2/documentacion_scrum/03_P03_Product_Backlog_Sprint2.docx) | Listado priorizado de historias de usuario (`HU-01` a `HU-05`), criterios de aceptación, estimación en puntos y estado de avance al Sprint 2. |
+| [04_P04_Sprint_Backlog_Sprint2.docx](sprint_2/documentacion_scrum/04_P04_Sprint_Backlog_Sprint2.docx) | Desglose de tareas técnicas del Sprint 2 (`HU-03` y `HU-04`: ventas con clientes activos, números de serie y descuento atómico de inventario), responsables y seguimiento de horas. |
+| [05_P05_Sprint_Planning_Sprint2.docx](sprint_2/documentacion_scrum/05_P05_Sprint_Planning_Sprint2.docx) | Acta de planificación del Sprint 2, objetivo del sprint (Sprint Goal), capacidad del equipo y Definition of Done. |
+| [06_P06_Daily_Scrums_Sprint2.docx](sprint_2/documentacion_scrum/06_P06_Daily_Scrums_Sprint2.docx) | Registro de seguimiento diario (qué se hizo, qué sigue e impedimentos) durante la semana del Sprint 2. |
+| [`sistema_escritorio_java/`](sprint_2/sistema_escritorio_java/) | Primera versión ejecutable en Java Swing + SQLite local (`SistemaComercialFenix.jar`, `ejecutar.bat`, `pom.xml`, librerías JDBC en `lib/` y código fuente en `src/`). |
+
+---
 
 ### Anexo 3 — `sprint_3/` (`11/12/2026` – `16/12/2026`)
-- **Objetivo:** Migrar completamente la persistencia a la nube en **Supabase (PostgreSQL + Auth + RLS + Storage)**, separar la experiencia en un **Portal Administrador** y un **Portal Cliente** con interfaz didáctica y colorida en NetBeans Java Swing, habilitar la subida de fotografías de productos (exclusiva para el administrador), emitir facturas secuenciales en PDF y completar toda la ingeniería UML y documentación final.
+En el **Anexo 3** se entrega el producto final completo: migración de la base de datos a **Supabase en la nube** (PostgreSQL + Auth + RLS + Storage), separación en **Portal Administrador** y **Portal Cliente** en NetBeans Java Swing, subida de imágenes de productos (exclusiva para administrador), facturación PDF, todos los diagramas UML y el informe grupal final.
 - **Rotación de roles:** PO: *Diego Cevallos* · SM: *Joan Castro* · Developers: *Christopher Valarezo, Matias Ulloa, Isaac Andrango, Mathew Cañizares*.
-- **Entregables principales:**
-  - Informe final consolidado: [plantilla_proyecto_grupal_sprint3.pdf](sprint_3/plantilla_proyecto_grupal_sprint3.pdf)
-  - Paquete PDF del Sprint 3: [`sprint_3/Archivos Sprint 3/`](sprint_3/Archivos%20Sprint%203/) (`03_P03_Product_Backlog_Sprint3.pdf`, `04_P04_Sprint_Backlog_Sprint3.pdf`, `05_P05_Sprint_Planning_Sprint3.pdf`, `06_P06_Daily_Scrums_Sprint3.pdf`, `plantilla_proyecto_grupal_sprint3.pdf`)
-  - Documentación Scrum editable (`.docx`): [`sprint_3/documentacion_scrum/`](sprint_3/documentacion_scrum/)
-  - Documentación técnica (`.docx`): [5_3_Especificacion_Casos_De_Uso.docx](sprint_3/documentacion_tecnica/5_3_Especificacion_Casos_De_Uso.docx) (29 fichas) y [9_Implementacion.docx](sprint_3/documentacion_tecnica/9_Implementacion.docx)
+
+| Archivo / Carpeta en `sprint_3/` | Qué contiene |
+| :--- | :--- |
+| [plantilla_proyecto_grupal_sprint3.pdf](sprint_3/plantilla_proyecto_grupal_sprint3.pdf) | Informe final consolidado del proyecto grupal (secciones 1 a 12: antecedentes, motivación, alcance, 29 RF y 10 RNF actualizados, modelo conceptual, casos de uso general/detallado y 29 especificaciones, diagramas de clases, secuencia y paquetes, implementación con capturas y código fuente, conclusiones, recomendaciones y referencias APA). |
+| [`Archivos Sprint 3/`](sprint_3/Archivos%20Sprint%203/) | Carpeta con la entrega oficial en PDF del Sprint 3: `03_P03_Product_Backlog_Sprint3.pdf`, `04_P04_Sprint_Backlog_Sprint3.pdf`, `05_P05_Sprint_Planning_Sprint3.pdf`, `06_P06_Daily_Scrums_Sprint3.pdf` y `plantilla_proyecto_grupal_sprint3.pdf`. |
+| [`documentacion_scrum/`](sprint_3/documentacion_scrum/) | Versiones editables en Word (`.docx`) de los 5 artefactos Scrum del Sprint 3: Roles (`01_P01`), Product Backlog (`03_P03`), Sprint Backlog (`04_P04`), Sprint Planning (`05_P05`) y Daily Scrums (`06_P06`). |
+| [`documentacion_tecnica/`](sprint_3/documentacion_tecnica/) | [5_3_Especificacion_Casos_De_Uso.docx](sprint_3/documentacion_tecnica/5_3_Especificacion_Casos_De_Uso.docx) con las 29 fichas completas de casos de uso y [9_Implementacion.docx](sprint_3/documentacion_tecnica/9_Implementacion.docx) con estándares de codificación, mensajería, guía de pantallas y el código fuente completo por capas. |
+| [`diagramas_uml/`](sprint_3/diagramas_uml/) | Los 17 archivos fuente en PlantUML (`.puml`): modelo conceptual actualizado a 13 entidades, casos de uso nivel general (`RF1`–`RF7`) y detallados por módulo, diagramas de clases (`GUI – DP – MD`), 7 diagramas de secuencia y diagrama de paquetes. |
+| [`supabase/schema_fenix_supabase.sql`](sprint_3/supabase/schema_fenix_supabase.sql) | Script SQL completo de la base de datos en Supabase: 13 tablas relacionales, 2 vistas seguras, 7 funciones RPC transaccionales ACID, políticas Row Level Security (RLS) y configuración del bucket `productos-imagenes`. |
+| [`sistema_netbeans_java/`](sprint_3/sistema_netbeans_java/) | Proyecto final de Apache NetBeans en Java 17 (0 dependencias externas), código fuente limpio por capas `GUI – DP – MD`, lanzador `ejecutar_sprint3.bat` y el ejecutable `SistemaComercialFenix_Sprint3.jar` listo para correr desde cualquier red con internet. |
 
 ---
 
