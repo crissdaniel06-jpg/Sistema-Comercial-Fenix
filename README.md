@@ -45,11 +45,16 @@ Sistema-Comercial-Fenix/
 En el **Anexo 1** se establecen las bases funcionales, el alcance y el modelado conceptual del sistema para una tienda de productos electrónicos (excluyendo el módulo de Talento Humano para enfocar el esfuerzo en el núcleo comercial).
 - **Rotación de roles:** PO: *Christopher Valarezo* · SM: *Matias Ulloa* · Developers: *Isaac Andrango, Mathew Cañizares, Diego Cevallos, Joan Castro*.
 
-| Archivo en `sprint_1/` | Qué contiene |
+| Archivo / Carpeta en `sprint_1/` | Qué contiene |
 | :--- | :--- |
-| [Sistema_Comercial_Fenix_Sprint1.docx](sprint_1/Sistema_Comercial_Fenix_Sprint1.docx) | Documento base del Sprint 1 con antecedentes, motivación, descripción del producto, alcance, limitaciones/exclusiones, definición inicial de requisitos funcionales (`RF-*`) y no funcionales (`RNF-*` bajo ISO/IEC 25010) y explicación del modelo conceptual. |
-| [modelo_conceptual_fenix.puml](sprint_1/modelo_conceptual_fenix.puml) | Código fuente en PlantUML del modelo conceptual inicial con las entidades de Inventario, Compras, Ventas, Facturación y Seguridad. |
-| [modelo_conceptual_fenix.png](sprint_1/modelo_conceptual_fenix.png) | Imagen renderizada del modelo conceptual inicial listo para documentación. |
+| [plantilla_proyecto_grupal.docx](sprint_1/plantilla_proyecto_grupal.docx) y [plantilla_proyecto_grupal.pdf](sprint_1/plantilla_proyecto_grupal.pdf) | Documento oficial del proyecto grupal entregado en el Sprint 1 (antecedentes, motivación, alcance, exclusiones, requisitos y modelo conceptual). |
+| [Sistema_Comercial_Fenix_Sprint1.docx](sprint_1/Sistema_Comercial_Fenix_Sprint1.docx) | Documento base del Sprint 1 con definición inicial de requisitos funcionales (`RF-*`), no funcionales (`RNF-*` bajo ISO/IEC 25010) y explicación del modelo conceptual. |
+| [01_P01_Roles_Sprint1.docx](sprint_1/documentacion_scrum/01_P01_Roles_Sprint1.docx) | Definición inicial de roles del Sprint 1 (PO: *Christopher Valarezo*, SM: *Matias Ulloa*, Developers: *Isaac, Mathew, Diego, Joan*) y calendario. |
+| [03_P03_Product_Backlog_Sprint1.docx](sprint_1/documentacion_scrum/03_P03_Product_Backlog_Sprint1.docx) | Product Backlog inicial (`v1.0`) con las 5 historias prioritarias y cierre de `HU-01` y `HU-02` del Sprint 1. |
+| [04_P04_Sprint_Backlog_Sprint1.docx](sprint_1/documentacion_scrum/04_P04_Sprint_Backlog_Sprint1.docx) | Desglose de tareas del Sprint 1 (`HU-01` y `HU-02`) con responsables, cierre y 41 horas reales registradas. |
+| [05_P05_Sprint_Planning_Sprint1.docx](sprint_1/documentacion_scrum/05_P05_Sprint_Planning_Sprint1.docx) | Acta de planificación del Sprint 1 (`29/11/2026`), Sprint Goal, capacidad (42 h / 10 pts), riesgos y acuerdos. |
+| [06_P06_Daily_Scrums_Sprint1.docx](sprint_1/documentacion_scrum/06_P06_Daily_Scrums_Sprint1.docx) | Registro de ceremonias y Daily Scrums del Sprint 1 (`29/11/2026` al `04/12/2026`). |
+| [modelo_conceptual_fenix.puml](sprint_1/modelo_conceptual_fenix.puml) y [modelo_conceptual_fenix.png](sprint_1/modelo_conceptual_fenix.png) | Código fuente en PlantUML e imagen renderizada del modelo conceptual inicial. |
 
 ---
 
@@ -81,6 +86,7 @@ En el **Anexo 3** se entrega el producto final completo: migración de la base d
 | [`diagramas_uml/`](sprint_3/diagramas_uml/) | Los 17 archivos fuente en PlantUML (`.puml`): modelo conceptual actualizado a 13 entidades, casos de uso nivel general (`RF1`–`RF7`) y detallados por módulo, diagramas de clases (`GUI – DP – MD`), 7 diagramas de secuencia y diagrama de paquetes. |
 | [`supabase/schema_fenix_supabase.sql`](sprint_3/supabase/schema_fenix_supabase.sql) | Script SQL completo de la base de datos en Supabase: 13 tablas relacionales, 2 vistas seguras, 7 funciones RPC transaccionales ACID, políticas Row Level Security (RLS) y configuración del bucket `productos-imagenes`. |
 | [`sistema_netbeans_java/`](sprint_3/sistema_netbeans_java/) | Proyecto final de Apache NetBeans en Java 17 (0 dependencias externas), código fuente limpio por capas `GUI – DP – MD`, lanzador `ejecutar_sprint3.bat` y el ejecutable `SistemaComercialFenix_Sprint3.jar` listo para correr desde cualquier red con internet. |
+| [Presentacion_Sistema_Comercial_Fenix.pptx](sprint_3/Presentacion_Sistema_Comercial_Fenix.pptx) | Presentación ejecutiva en PowerPoint (12 diapositivas) resumiendo los 3 Sprints, metodología Scrum, rotación de roles, arquitectura `GUI – DP – MD`, Supabase y conclusiones. |
 
 ---
 
