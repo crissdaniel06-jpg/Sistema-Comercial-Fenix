@@ -146,11 +146,9 @@ Todos los diagramas del informe están versionados en código fuente `.puml`:
 
 El sistema funciona desde **cualquier computadora con Java 17+ y conexión a internet** (no requiere instalar PostgreSQL ni librerías adicionales):
 
-1. **Directo desde el ejecutable `.jar`:**
-   Descarga [`sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.jar`](sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.jar) y ábrelo con doble clic, usando [`ejecutar_sprint3.bat`](sprint_3/sistema_netbeans_java/ejecutar_sprint3.bat) o desde terminal:
-   ```bash
-   java -jar sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.jar
-   ```
+1. **Directo desde el ejecutable `.zip` / `.jar` (recomendado `.zip` para evitar bloqueos de Chrome/Edge sobre archivos `.jar`):**
+   - **Sprint 3 (Supabase en la nube — versión final):** Descarga [`SistemaComercialFenix_Sprint3.zip`](https://github.com/crissdaniel06-jpg/Sistema-Comercial-Fenix/raw/main/sprint_3/sistema_netbeans_java/SistemaComercialFenix_Sprint3.zip), descomprime y haz doble clic en `SistemaComercialFenix_Sprint3.jar` o `ejecutar_sprint3.bat` (o ejecuta `java -jar SistemaComercialFenix_Sprint3.jar`).
+   - **Sprint 2 (SQLite local autocontenido):** Descarga [`SistemaComercialFenix_Sprint2.zip`](https://github.com/crissdaniel06-jpg/Sistema-Comercial-Fenix/raw/main/sprint_2/sistema_escritorio_java/SistemaComercialFenix_Sprint2.zip), descomprime y haz doble clic en `SistemaComercialFenix.jar` o `ejecutar.bat`.
 2. **Desde Apache NetBeans:**
    `File → Open Project` → selecciona la carpeta `sprint_3/sistema_netbeans_java` → presiona **Run (F6)**.
 
