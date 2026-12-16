@@ -16,18 +16,13 @@ import java.io.File;
 import java.util.*;
 import java.util.List;
 
-/**
- * Panel Administrativo completo en Java Swing (NetBeans).
- * Exclusivo para admin@fenix.com: CRUD de productos con subida de imágenes
- * a Supabase Storage, Categorías, Kárdex, Compras, Ventas, Facturación e IVA.
- */
 public class AdminFrame extends JFrame {
     private final FenixSupabaseService service;
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel vistas = new JPanel(cardLayout);
     private final Map<String, JButton> navBtns = new LinkedHashMap<>();
 
-    // Caches
+    // Listas
     private List<Map<String, Object>> categorias = new ArrayList<>();
     private List<Map<String, Object>> productos = new ArrayList<>();
     private List<Map<String, Object>> proveedores = new ArrayList<>();
@@ -35,7 +30,7 @@ public class AdminFrame extends JFrame {
     private List<Map<String, Object>> ventas = new ArrayList<>();
     private List<Map<String, Object>> facturas = new ArrayList<>();
 
-    // Dashboard KPIs
+    // KPIs
     private final JLabel kpiProds = new JLabel("0");
     private final JLabel kpiBajos = new JLabel("0");
     private final JLabel kpiVentas = new JLabel("$ 0.00");
@@ -43,7 +38,7 @@ public class AdminFrame extends JFrame {
     private final JLabel kpiCompPend = new JLabel("0");
     private final DefaultTableModel modAlertas = soloLectura(new String[]{"SKU", "Producto", "Marca / Modelo", "Categoría", "Stock", "Mínimo"});
 
-    // Productos (col 0 = ImageIcon)
+    // Productos
     private final JTextField txtBuscarProd = new JTextField(20);
     private final DefaultTableModel modProds = new DefaultTableModel(
             new String[]{"Foto", "SKU", "Producto", "Marca / Modelo", "Categoría", "Gar.", "Costo", "Venta", "Stock", "Estado"}, 0) {
@@ -52,7 +47,7 @@ public class AdminFrame extends JFrame {
     };
     private final JTable tblProds = new JTable(modProds);
 
-    // Categorías, Kárdex, Proveedores, Compras, Ventas, Clientes, Facturas
+    // Tablas
     private final DefaultTableModel modCats = soloLectura(new String[]{"ID", "Nombre", "Descripción", "Estado"});
     private final JTable tblCats = new JTable(modCats);
     private final DefaultTableModel modKardex = soloLectura(new String[]{"Fecha", "SKU", "Producto", "Tipo", "Cant.", "Ant.", "Post.", "Doc.", "Motivo"});
@@ -66,7 +61,7 @@ public class AdminFrame extends JFrame {
     private final DefaultTableModel modFacturas = soloLectura(new String[]{"N° Factura", "Fecha", "Ref. Venta", "Cliente", "Total", "Pagado", "Saldo", "Estado"});
     private final JTable tblFacturas = new JTable(modFacturas);
 
-    // Parámetros
+    // Parametros
     private final JTextField txtIva = new JTextField(8);
     private final JTextField txtEstab = new JTextField(6);
     private final JTextField txtPto = new JTextField(6);
@@ -92,7 +87,7 @@ public class AdminFrame extends JFrame {
     private void construirUI(PerfilSesion s) {
         JPanel root = new JPanel(new BorderLayout());
 
-        // Sidebar degradado índigo → violeta
+        // Menu lateral
         EstilosFenix.GradientPanel sidebar = new EstilosFenix.GradientPanel(new Color(30, 27, 75), new Color(76, 29, 149));
         sidebar.setLayout(new BorderLayout(0, 14));
         sidebar.setPreferredSize(new Dimension(248, 0));
@@ -151,15 +146,8 @@ public class AdminFrame extends JFrame {
 
     private void agregarSeccion(JPanel menu, String id, String label, JPanel panel) {
         vistas.add(panel, id);
-        JButton b = new JButton("  " + label);
-        b.setFont(EstilosFenix.FUENTE_NEGRITA);
-        b.setForeground(Color.WHITE);
-        b.setBackground(new Color(49, 46, 129));
+        JButton b = EstilosFenix.boton("  " + label, new Color(49, 46, 129));
         b.setHorizontalAlignment(SwingConstants.LEFT);
-        b.setFocusPainted(false);
-        b.setBorderPainted(false);
-        b.setOpaque(true);
-        b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         b.setPreferredSize(new Dimension(215, 42));
         b.setBorder(new EmptyBorder(8, 12, 8, 12));
@@ -177,7 +165,7 @@ public class AdminFrame extends JFrame {
         refrescarSeccion(id);
     }
 
-    // ======================== 1. DASHBOARD ========================
+    // Dashboard
     private JPanel construirDashboard() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico(
@@ -213,7 +201,7 @@ public class AdminFrame extends JFrame {
         return p;
     }
 
-    // ======================== 2. PRODUCTOS E IMÁGENES ========================
+    // Productos
     private JPanel construirProductos() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico(
@@ -387,7 +375,7 @@ public class AdminFrame extends JFrame {
         dlg.setVisible(true);
     }
 
-    // ======================== 3. CATEGORÍAS ========================
+    // Categorias
     private JPanel construirCategorias() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico("Categorías de Electrónica", "Organiza tu catálogo por líneas tecnológicas (cómputo, telefonía, audio, periféricos).", EstilosFenix.CYAN), BorderLayout.NORTH);
@@ -422,7 +410,7 @@ public class AdminFrame extends JFrame {
         }
     }
 
-    // ======================== 4. KÁRDEX Y AJUSTES ========================
+    // Kardex
     private JPanel construirKardex() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico("Kárdex de Inventario y Ajustes Manuales", "Cada entrada por compra, salida por venta o ajuste manual queda auditado en Supabase.", EstilosFenix.NARANJA), BorderLayout.NORTH);
@@ -459,7 +447,7 @@ public class AdminFrame extends JFrame {
         }
     }
 
-    // ======================== 5. COMPRAS Y PROVEEDORES ========================
+    // Compras
     private JPanel construirCompras() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico("Compras a Distribuidores y Recepción (+Stock)", "Emite órdenes de compra y al confirmar recepción se suma el stock automáticamente en Supabase.", EstilosFenix.ESMERALDA), BorderLayout.NORTH);
@@ -522,7 +510,7 @@ public class AdminFrame extends JFrame {
         }
     }
 
-    // ======================== 6. VENTAS Y CLIENTES ========================
+    // Ventas
     private JPanel construirVentas() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico("Ventas Confirmadas y Clientes", "Consulta todas las ventas (incluyendo las realizadas por clientes en la tienda) y gestiona anulaciones con reverso de stock.", EstilosFenix.FUCSIA), BorderLayout.NORTH);
@@ -552,7 +540,7 @@ public class AdminFrame extends JFrame {
         return p;
     }
 
-    // ======================== 7. FACTURACIÓN Y PDF ========================
+    // Facturas
     private JPanel construirFacturas() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico("Facturación, Registro de Pagos y PDF", "Registra pagos (efectivo, transferencia o tarjeta), exporta el comprobante PDF o anula facturas con trazabilidad.", EstilosFenix.INDIGO), BorderLayout.NORTH);
@@ -620,7 +608,7 @@ public class AdminFrame extends JFrame {
         }
     }
 
-    // ======================== 8. CONFIGURACIÓN IVA ========================
+    // Configuracion
     private JPanel construirConfig() {
         JPanel p = basePanel();
         p.add(EstilosFenix.bannerDidactico("Parámetros Tributarios (RNF-10)", "Configura el porcentaje de IVA y el código de establecimiento/punto de emisión sin recompilar.", EstilosFenix.VIOLETA), BorderLayout.NORTH);
@@ -642,7 +630,7 @@ public class AdminFrame extends JFrame {
         return p;
     }
 
-    // ======================== CARGA DE DATOS ========================
+    // Cargar datos
     private void refrescarSeccion(String id) {
         SwingWorker<Void, Void> w = new SwingWorker<>() {
             List<Map<String, Object>> alertas, kardex, clientes;

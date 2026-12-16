@@ -9,21 +9,18 @@ import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Prueba integral en vivo del cliente Java (NetBeans) contra Supabase.
- */
 public class PruebaSupabaseJava {
     public static void main(String[] args) throws Exception {
         FenixSupabaseService svc = new FenixSupabaseService();
 
-        // 1. Login Admin (admin@fenix.com)
+        // Login admin
         PerfilSesion admin = svc.iniciarSesion("admin@fenix.com", "admin123");
         assertTrue(admin.esAdmin(), "Debe autenticar como ADMIN");
         List<Map<String, Object>> prods = svc.listarProductos(false);
         assertTrue(prods.size() >= 10, "Debe listar productos electrónicos desde Supabase");
         System.out.println("[OK] Java -> Login Admin (" + admin.getCorreo() + ") y catálogo (" + prods.size() + " equipos)");
 
-        // 2. Admin puede subir imagen a Supabase Storage
+        // Subir imagen
         File tmpPng = File.createTempFile("fenix_test_", ".png");
         Files.write(tmpPng.toPath(), new byte[]{
                 (byte)0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D,
@@ -39,14 +36,14 @@ public class PruebaSupabaseJava {
         System.out.println("[OK] Java -> Admin subió imagen real a Supabase Storage: " + imgUrl);
         svc.cerrarSesion();
 
-        // 3. Login Cliente (diego@gmail.com)
+        // Login cliente
         PerfilSesion cli = svc.iniciarSesion("diego@gmail.com", "cliente123");
         assertTrue(cli.esCliente(), "Debe autenticar como CLIENTE");
         List<Map<String, Object>> activos = svc.listarProductos(true);
         assertTrue(activos.size() >= 10, "Cliente debe ver catálogo activo");
         System.out.println("[OK] Java -> Login Cliente (" + cli.getCorreo() + ", clienteId=" + cli.getClienteId() + ")");
 
-        // 4. Cliente NO puede subir imágenes (bloqueado en DP y en RLS)
+        // Bloqueo cliente
         try {
             svc.subirImagenProducto(new File("no.png"), "BAD");
             throw new AssertionError("Cliente no debe poder subir imágenes");
@@ -54,7 +51,7 @@ public class PruebaSupabaseJava {
             System.out.println("[OK] Java -> Bloqueo verificado: Cliente no puede subir imágenes");
         }
 
-        // 5. Verificación de IVA configurable desde Supabase
+        // IVA
         double iva = svc.obtenerIvaPorcentaje();
         assertTrue(iva > 0, "IVA debe leerse desde public.parametros");
         System.out.println("[OK] Java -> Parámetro IVA leído desde Supabase: " + iva + "%");

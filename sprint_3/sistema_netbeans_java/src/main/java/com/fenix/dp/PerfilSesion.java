@@ -4,9 +4,6 @@ import com.fenix.util.JsonUtil;
 
 import java.util.Map;
 
-/**
- * Representa la sesión activa autenticada en Supabase Auth (Admin o Cliente).
- */
 public class PerfilSesion {
     private final String tipo; // ADMIN o CLIENTE
     private final String rol;

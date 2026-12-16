@@ -1,0 +1,152 @@
+@startuml 6_1_Diagrama_Clases_General_GUI_DP_MD
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+hide circle
+
+title Sistema Comercial Fénix - Diagrama de Clases General (GUI - DP - MD)
+
+package "GUI\nInterfaz de usuario (com.fenix.gui)" #EBF5FB {
+  class PortalInicioFrame {
+    - service : FenixSupabaseService
+    + PortalInicioFrame()
+    - iniciarSesionAdmin() : void
+    - iniciarSesionCliente() : void
+    - registrarClienteDialog() : void
+  }
+
+  class AdminFrame {
+    - service : FenixSupabaseService
+    - sesion : PerfilSesion
+    + AdminFrame(service : FenixSupabaseService)
+    - cargarProductos() : void
+    - subirImagenProducto() : void
+    - cargarCompras() : void
+    - cargarVentas() : void
+    - cargarFacturas() : void
+    - guardarIva() : void
+  }
+
+  class ClienteFrame {
+    - service : FenixSupabaseService
+    - sesion : PerfilSesion
+    + ClienteFrame(service : FenixSupabaseService)
+    - cargarCatalogo() : void
+    - agregarAlCarrito() : void
+    - confirmarCompra() : void
+    - pagarFactura() : void
+    - exportarFacturaPdf() : void
+  }
+}
+
+package "DP\nDominio del problema (com.fenix.dp)" #EAFAF1 {
+  class FenixSupabaseService {
+    - client : SupabaseClient
+    - sesionActual : PerfilSesion
+    + iniciarSesion(correo, pass) : PerfilSesion
+    + registrarCliente(...) : PerfilSesion
+    + listarProductos(soloActivos) : List
+    + guardarProducto(...) : void
+    + subirImagenProducto(archivo, sku) : String
+    + registrarAjusteStock(...) : void
+    + crearOrdenCompra(...) : Map
+    + recibirOrdenCompra(id, actCostos) : void
+    + confirmarVentaYFacturar(cliId, items) : Map
+    + anularVentaYDevolverStock(id, motivo) : void
+    + registrarPagoFactura(...) : Map
+    + anularFactura(id, motivo) : void
+    + exportarFacturaPdf(factura, dest) : File
+  }
+
+  class PerfilSesion {
+    - tipo : String
+    - rol : String
+    - usuarioId : long
+    - clienteId : long
+    - identificacion : String
+    - nombre : String
+    - correo : String
+    + esAdmin() : boolean
+    + esCliente() : boolean
+  }
+
+  class Producto {
+    - sku : String
+    - nombre : String
+    - marca : String
+    - modelo : String
+    - mesesGarantia : int
+    - precioCosto : double
+    - precioVenta : double
+    - stockActual : int
+    - stockMinimo : int
+    - imagenUrl : String
+  }
+
+  class Compra {
+    - numeroOrden : String
+    - fechaEmision : LocalDate
+    - total : double
+    - estado : String
+  }
+
+  class Venta {
+    - numeroVenta : String
+    - fecha : LocalDateTime
+    - total : double
+    - estado : String
+  }
+
+  class Factura {
+    - numeroSecuencial : String
+    - subtotalGravado : double
+    - iva : double
+    - total : double
+    - estado : String
+  }
+}
+
+package "MD\nManejo de datos (com.fenix.md)" #FEF9E7 {
+  class SupabaseClient {
+    - baseUrl : String
+    - apiKey : String
+    - accessToken : String
+    - http : HttpClient
+    + iniciarSesion(correo, pass) : Map
+    + registrarCliente(correo, pass, meta) : Map
+    + restGetLista(recurso, query) : List
+    + restInsert(recurso, body) : Map
+    + restUpdate(recurso, filtro, body) : void
+    + rpc(funcion, params) : Object
+    + subirImagenProducto(archivo, ruta) : String
+  }
+
+  class FacturaPdfGenerator {
+    + {static} generarDesdeMapa(factura, destino) : File
+  }
+
+  class JsonUtil {
+    + {static} parseObject(json) : Map
+    + {static} parseList(json) : List
+    + {static} stringify(obj) : String
+  }
+}
+
+PortalInicioFrame --> FenixSupabaseService : autentica
+AdminFrame --> FenixSupabaseService : gestiona CRUD
+ClienteFrame --> FenixSupabaseService : compra y paga
+PortalInicioFrame ..> AdminFrame : abre si ADMIN
+PortalInicioFrame ..> ClienteFrame : abre si CLIENTE
+
+FenixSupabaseService "1" --> "0..1" PerfilSesion : mantiene sesión
+FenixSupabaseService "1" --> "0..*" Producto : administra
+FenixSupabaseService "1" --> "0..*" Compra : gestiona
+FenixSupabaseService "1" --> "0..*" Venta : procesa
+FenixSupabaseService "1" --> "0..*" Factura : emite y cobra
+
+FenixSupabaseService --> SupabaseClient : persiste vía HTTPS
+FenixSupabaseService ..> FacturaPdfGenerator : genera PDF
+SupabaseClient ..> JsonUtil : serializa JSON
+
+@enduml

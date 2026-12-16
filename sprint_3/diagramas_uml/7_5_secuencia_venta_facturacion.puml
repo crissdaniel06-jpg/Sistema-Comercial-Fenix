@@ -1,0 +1,36 @@
+@startuml 7_5_Secuencia_Venta_Facturacion
+autonumber
+skinparam shadowing false
+
+title Secuencia para RF-VEN-02..05 / RF-FAC-01: Confirmar Venta, Descontar Stock y Facturar
+
+actor "Cliente / Administrador" as U
+boundary "GUI: ClienteFrame /\nAdminFrame" as GUI
+control "DP: FenixSupabaseService" as DP
+database "MD: SupabaseClient\n(RPC PostgreSQL)" as MD
+
+U -> GUI : Agrega equipos electrónicos al carrito\ny presiona "Confirmar Compra / Venta"
+activate GUI
+
+GUI -> DP : confirmarVentaYFacturar(clienteId, items)
+activate DP
+
+DP -> MD : RPC confirmar_venta_y_facturar(clienteId, items)
+activate MD
+
+alt Stock suficiente para todos los ítems (RF-VEN-03)
+  MD -> MD : Bloquea productos (FOR UPDATE)\nCalcula subtotales, descuentos e IVA (RF-VEN-04)\nInserta venta y detalle_venta (con N° serie)\nDescuenta stock_actual y registra Kárdex (RF-INV-04/05)\nGenera factura secuencial 001-001-XXXXXXXXX (RF-FAC-01)
+  MD --> DP : Resultado ACID {numero_venta, numero_secuencial, total}
+  deactivate MD
+  DP --> GUI : Venta y factura generadas
+  deactivate DP
+  GUI -> GUI : Vaciar carrito y refrescar Facturas / Stock
+  GUI --> U : Mensaje verde: "Compra confirmada. Factura generada."
+else Stock insuficiente en algún producto
+  MD --> DP : Error ROLLBACK: "Stock insuficiente para el producto X"
+  DP --> GUI : Propaga excepción de stock
+  GUI --> U : Alerta roja: "Stock insuficiente. Revise las cantidades."
+end
+
+deactivate GUI
+@enduml

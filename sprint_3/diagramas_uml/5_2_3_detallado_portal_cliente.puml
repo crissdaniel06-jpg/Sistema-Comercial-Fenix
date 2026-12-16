@@ -1,0 +1,38 @@
+@startuml 5_2_3_Casos_De_Uso_Detallado_Portal_Cliente
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Cliente" as Cli
+
+rectangle "Sistema Comercial Fénix - Módulo Portal Cliente" {
+  usecase "RF-SEG-02 Iniciar / Cerrar Sesión\n(diego@gmail.com)" as C01A
+  usecase "RF-SEG-03 Registro de Cuenta\nde Cliente" as C01B
+  usecase "RF-INV-03 Explorar Catálogo\nElectrónico con Fotos" as C02
+  usecase "RF-VEN-02 Agregar Equipos\nal Carrito de Compras" as C03
+  usecase "RF-VEN-03 Validar Stock\nDisponible" as C04
+  usecase "RF-VEN-04 Calcular Subtotal\ne IVA en Vivo" as C05
+  usecase "RF-VEN-05 Confirmar Compra\n(Descuento Automático)" as C06
+  usecase "RF-FAC-01 Generar Factura\nSecuencial Propia" as C07
+  usecase "RF-FAC-05 Consultar Mis\nPedidos y Facturas" as C08
+  usecase "RF-FAC-02 Pagar Factura\n(Tarjeta / Transf. / Efectivo)" as C09
+  usecase "RF-FAC-03 Descargar / Imprimir\nComprobante PDF" as C10
+  usecase "RF-VEN-01 Actualizar Mi Perfil\nde Cliente" as C11
+}
+
+Cli --> C01A
+Cli --> C01B
+Cli --> C02
+Cli --> C03
+Cli --> C06
+Cli --> C08
+Cli --> C09
+Cli --> C10
+Cli --> C11
+
+C03 .> C04 : <<include>>
+C03 .> C05 : <<include>>
+C06 .> C04 : <<include>>
+C06 .> C07 : <<include>>
+
+@enduml

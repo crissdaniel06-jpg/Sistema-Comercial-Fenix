@@ -1,0 +1,172 @@
+@startuml 6_2_2_Capa_DP
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+hide circle
+
+title 6.2.2 Capa DP - Clases y Entidades del Dominio del Problema
+
+package "com.fenix.dp (Dominio del Problema)" #EAFAF1 {
+  class FenixSupabaseService {
+    - client : SupabaseClient
+    - sesionActual : PerfilSesion
+    + getSesionActual() : PerfilSesion
+    + obtenerIvaPorcentaje() : double
+    + guardarParametrosTributarios(iva, estab, pto) : void
+    + listarCategorias(soloActivas) : List
+    + guardarCategoria(...) : void
+    + listarProductos(soloActivos) : List
+    + listarAlertasStockMinimo() : List
+    + subirImagenProducto(archivo, sku) : String
+    + guardarProducto(...) : void
+    + listarKardex() : List
+    + registrarAjusteStock(...) : void
+    + listarProveedores() : List
+    + crearOrdenCompra(...) : Map
+    + recibirOrdenCompra(id, actCostos) : void
+    + listarClientes() : List
+    + confirmarVentaYFacturar(cliId, items) : Map
+    + anularVentaYDevolverStock(id, motivo) : void
+    + listarFacturasCompletas() : List
+    + registrarPagoFactura(...) : Map
+    + anularFactura(id, motivo) : void
+  }
+
+  class PerfilSesion {
+    - tipo : String
+    - rol : String
+    - usuarioId : long
+    - clienteId : long
+    - tipoIdentificacion : String
+    - identificacion : String
+    - nombre : String
+    - direccion : String
+    - telefono : String
+    - correo : String
+    + esAdmin() : boolean
+    + esCliente() : boolean
+  }
+
+  class Categoria {
+    - id : long
+    - nombre : String
+    - descripcion : String
+    - activo : boolean
+  }
+
+  class Producto {
+    - id : long
+    - codigoSku : String
+    - nombre : String
+    - marca : String
+    - modelo : String
+    - mesesGarantia : int
+    - precioCosto : double
+    - precioVenta : double
+    - stockActual : int
+    - stockMinimo : int
+    - gravaIva : boolean
+    - imagenUrl : String
+    - activo : boolean
+  }
+
+  class MovimientoInventario {
+    - id : long
+    - fecha : LocalDateTime
+    - tipoMovimiento : String
+    - cantidad : int
+    - stockAnterior : int
+    - stockPosterior : int
+    - motivo : String
+  }
+
+  class Proveedor {
+    - id : long
+    - ruc : String
+    - razonSocial : String
+    - telefono : String
+    - correo : String
+    - activo : boolean
+  }
+
+  class Compra {
+    - id : long
+    - numeroOrden : String
+    - fechaEmision : LocalDate
+    - fechaRecepcion : LocalDate
+    - subtotal : double
+    - impuesto : double
+    - total : double
+    - estado : String
+  }
+
+  class DetalleCompra {
+    - cantidad : int
+    - costoUnitario : double
+    - subtotal : double
+  }
+
+  class Cliente {
+    - id : long
+    - tipoIdentificacion : String
+    - identificacion : String
+    - nombreRazonSocial : String
+    - direccion : String
+    - telefono : String
+    - correo : String
+  }
+
+  class Venta {
+    - id : long
+    - numeroVenta : String
+    - fecha : LocalDateTime
+    - subtotal : double
+    - descuento : double
+    - impuesto : double
+    - total : double
+    - estado : String
+  }
+
+  class DetalleVenta {
+    - cantidad : int
+    - numeroSerie : String
+    - precioUnitario : double
+    - descuentoLinea : double
+    - subtotal : double
+  }
+
+  class Factura {
+    - id : long
+    - numeroSecuencial : String
+    - fechaEmision : LocalDateTime
+    - subtotalGravado : double
+    - subtotalCero : double
+    - iva : double
+    - total : double
+    - estado : String
+    - motivoAnulacion : String
+  }
+
+  class Pago {
+    - id : long
+    - fechaPago : LocalDateTime
+    - formaPago : String
+    - monto : double
+    - referencia : String
+  }
+}
+
+FenixSupabaseService "1" --> "0..1" PerfilSesion
+Categoria "1" -- "0..*" Producto : clasifica
+Producto "1" -- "0..*" MovimientoInventario : registra
+Proveedor "1" -- "0..*" Compra : suministra
+Compra "1" *-- "1..*" DetalleCompra : contiene
+DetalleCompra "0..*" -- "1" Producto : ingresa
+Cliente "1" -- "0..*" Venta : realiza
+Venta "1" *-- "1..*" DetalleVenta : incluye
+DetalleVenta "0..*" -- "1" Producto : egresa
+Venta "1" -- "0..1" Factura : origina
+Factura "1" *-- "0..*" Pago : se liquida con
+
+@enduml

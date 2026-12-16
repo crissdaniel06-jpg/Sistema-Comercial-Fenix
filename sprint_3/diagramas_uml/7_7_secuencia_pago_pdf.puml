@@ -1,0 +1,50 @@
+@startuml 7_7_Secuencia_Pago_PDF
+autonumber
+skinparam shadowing false
+
+title Secuencia para RF-FAC-02 / RF-FAC-03: Registrar Pago y Exportar Factura PDF
+
+actor "Cliente / Administrador" as U
+boundary "GUI: ClienteFrame /\nAdminFrame" as GUI
+control "DP: FenixSupabaseService" as DP
+database "MD: SupabaseClient\n(RPC PostgreSQL)" as MD
+entity "Util: FacturaPdfGenerator" as PDF
+
+U -> GUI : Selecciona factura "Emitida", elige forma de pago,\nmonto, referencia y presiona "Confirmar Pago"
+activate GUI
+
+GUI -> DP : registrarPagoFactura(facturaId, formaPago, monto, referencia)
+activate DP
+
+DP -> MD : RPC registrar_pago_factura(facturaId, formaPago, monto, referencia)
+activate MD
+
+alt Monto válido (0 < monto <= saldo pendiente)
+  MD -> MD : Inserta registro en tabla pagos\nSi suma(pagos) == total -> estado = "Pagada"
+  MD --> DP : Estado actualizado y saldo pendiente
+  deactivate MD
+  DP --> GUI : Confirmación de pago
+  deactivate DP
+  GUI -> GUI : Refrescar tabla de facturas
+  GUI --> U : Mensaje verde: "Pago registrado correctamente"
+else Monto excede saldo o factura anulada
+  MD --> DP : Error de validación de pago
+  DP --> GUI : Propaga mensaje de error
+  GUI --> U : Alerta: "El monto supera el saldo pendiente"
+end
+
+opt Usuario presiona "Exportar / Ver PDF" (RF-FAC-03)
+  U -> GUI : Elige ruta destino en JFileChooser
+  GUI -> DP : exportarFacturaPdf(factura, archivoDestino)
+  activate DP
+  DP -> PDF : generarDesdeMapa(factura, archivoDestino)
+  activate PDF
+  PDF --> DP : Archivo .pdf generado en disco
+  deactivate PDF
+  DP --> GUI : File comprobantePdf
+  deactivate DP
+  GUI --> U : Confirmación y apertura del comprobante PDF
+end
+
+deactivate GUI
+@enduml

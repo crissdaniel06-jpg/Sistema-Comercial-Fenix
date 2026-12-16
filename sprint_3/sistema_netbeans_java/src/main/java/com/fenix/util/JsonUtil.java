@@ -5,9 +5,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Parser y serializador JSON puro en Java (cero dependencias externas para NetBeans).
- */
 public final class JsonUtil {
 
     private JsonUtil() {}

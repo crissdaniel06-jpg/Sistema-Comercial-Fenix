@@ -10,9 +10,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Generador nativo de comprobantes PDF 1.4 para facturas de Supabase (RF-FAC-03).
- */
 public final class FacturaPdfGenerator {
 
     private FacturaPdfGenerator() {}
@@ -25,7 +22,7 @@ public final class FacturaPdfGenerator {
         List<Map<String, Object>> pagos = JsonUtil.arr(factura, "pagos");
 
         StringBuilder st = new StringBuilder();
-        // Encabezado colorido índigo
+        // Encabezado
         st.append("0.31 0.27 0.90 rg\n36 742 540 62 re f\n1 1 1 rg\n");
         txt(st, "F2", 16, 48, 782, "SISTEMA COMERCIAL FENIX");
         txt(st, "F1", 9, 48, 767, "Comercializadora de Productos Electronicos - Quito, Ecuador");
@@ -40,7 +37,7 @@ public final class FacturaPdfGenerator {
             txt(st, "F2", 13, 205, 724, "*** FACTURA ANULADA ***");
         }
 
-        // Datos cliente
+        // Cliente
         st.append("0.12 0.16 0.24 rg\n0.80 0.83 0.90 RG 0.8 w\n36 645 540 60 re S\n");
         txt(st, "F2", 9, 46, 692, "DATOS DEL CLIENTE Y EMISION");
         txt(st, "F1", 8.5, 46, 678, "Cliente: " + trunc(JsonUtil.str(cli, "nombre_razon_social"), 46));

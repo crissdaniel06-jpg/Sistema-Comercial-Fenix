@@ -11,10 +11,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Capa de Lógica de Negocio (DP) que comunica la GUI de NetBeans con Supabase
- * (Auth, PostgreSQL, Storage y funciones ACID), aislando la capa de datos.
- */
 public class FenixSupabaseService {
     private final SupabaseClient client = new SupabaseClient();
     private PerfilSesion sesionActual;
@@ -63,7 +59,7 @@ public class FenixSupabaseService {
         this.sesionActual = null;
     }
 
-    // ======================== PARÁMETROS ========================
+    // Parametros
 
     public Map<String, String> obtenerParametros() throws IOException {
         List<Map<String, Object>> filas = client.restGetLista("parametros?select=clave,valor");
@@ -93,7 +89,7 @@ public class FenixSupabaseService {
         client.restUpsert("parametros", rows);
     }
 
-    // ======================== CATEGORÍAS Y PRODUCTOS ========================
+    // Inventario
 
     public List<Map<String, Object>> listarCategorias(boolean soloActivas) throws IOException {
         String q = soloActivas ? "categorias?select=*&activo=eq.true&order=nombre.asc"
@@ -177,7 +173,7 @@ public class FenixSupabaseService {
         client.rpc("registrar_ajuste_inventario", params);
     }
 
-    // ======================== COMPRAS Y PROVEEDORES ========================
+    // Compras
 
     public List<Map<String, Object>> listarProveedores() throws IOException {
         exigirAdmin();
@@ -226,7 +222,7 @@ public class FenixSupabaseService {
         client.rpc("recibir_orden_compra", params);
     }
 
-    // ======================== VENTAS, CLIENTES Y FACTURACIÓN ========================
+    // Ventas y facturas
 
     public List<Map<String, Object>> listarClientes() throws IOException {
         exigirAdmin();

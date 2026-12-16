@@ -1,0 +1,46 @@
+@startuml 8_Diagrama_De_Paquetes_GUI_DP_MD
+skinparam shadowing false
+skinparam packageStyle folder
+
+title Sistema Comercial Fénix - Diagrama de Paquetes (GUI, DP, MD)
+
+package "com.fenix (Entrada)" as PKG_MAIN #F2F3F4 {
+  [Main]
+}
+
+package "com.fenix.gui (Pantallas / Interfaz)" as PKG_GUI #EBF5FB {
+  [PortalInicioFrame]
+  [AdminFrame]
+  [ClienteFrame]
+}
+
+package "com.fenix.dp (Dominio del Problema)" as PKG_DP #EAFAF1 {
+  [FenixSupabaseService]
+  [PerfilSesion]
+}
+
+package "com.fenix.md (Manejo de Datos)" as PKG_MD #FEF9E7 {
+  [SupabaseClient]
+}
+
+package "com.fenix.util (Utilidades)" as PKG_UTIL #F5EEF8 {
+  [EstilosFenix]
+  [FacturaPdfGenerator]
+  [JsonUtil]
+}
+
+cloud "Supabase Cloud" as PKG_CLOUD #E8F8F5 {
+  [PostgreSQL + RLS + RPC]
+  [Supabase Auth]
+  [Storage (productos-imagenes)]
+}
+
+PKG_MAIN ..> PKG_GUI : inicia
+PKG_GUI ..> PKG_DP : usa
+PKG_GUI ..> PKG_UTIL : aplica estilos e íconos
+PKG_DP ..> PKG_MD : guarda y consulta
+PKG_DP ..> PKG_UTIL : genera PDF
+PKG_MD ..> PKG_UTIL : serializa JSON
+PKG_MD ..> PKG_CLOUD : HTTPS / REST / RPC / Storage
+
+@enduml

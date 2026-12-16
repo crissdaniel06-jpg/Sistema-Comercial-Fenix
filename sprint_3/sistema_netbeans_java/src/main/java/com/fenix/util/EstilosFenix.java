@@ -12,10 +12,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Kit visual colorido y didáctico para Java Swing (NetBeans).
- * Incluye paneles degradados, tarjetas KPI, botones modernos e íconos gráficos de productos.
- */
 public final class EstilosFenix {
     public static final Color INDIGO = new Color(79, 70, 229);
     public static final Color INDIGO_OSCURO = new Color(49, 46, 129);
@@ -45,7 +41,6 @@ public final class EstilosFenix {
         return String.format(Locale.US, "$ %.2f", v);
     }
 
-    /** Panel con degradado vibrante horizontal o diagonal. */
     public static class GradientPanel extends JPanel {
         private final Color c1;
         private final Color c2;
@@ -68,30 +63,58 @@ public final class EstilosFenix {
     }
 
     public static JButton boton(String texto, Color fondo) {
-        JButton btn = new JButton(texto);
+        JButton btn = new JButton(texto) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Color base = getBackground() != null ? getBackground() : fondo;
+                if (getModel().isPressed()) g2.setColor(base.darker());
+                else if (getModel().isRollover()) g2.setColor(base.brighter());
+                else g2.setColor(base);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
         btn.setFont(FUENTE_NEGRITA);
         btn.setForeground(Color.WHITE);
         btn.setBackground(fondo);
         btn.setFocusPainted(false);
         btn.setBorderPainted(false);
-        btn.setOpaque(true);
+        btn.setContentAreaFilled(false);
+        btn.setOpaque(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btn.setBorder(new EmptyBorder(9, 16, 9, 16));
         return btn;
     }
 
     public static JButton botonSecundario(String texto) {
-        JButton btn = new JButton(texto);
+        JButton btn = new JButton(texto) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Color base = getBackground() != null ? getBackground() : new Color(238, 242, 255);
+                if (getModel().isPressed()) g2.setColor(new Color(214, 222, 255));
+                else if (getModel().isRollover()) g2.setColor(new Color(224, 231, 255));
+                else g2.setColor(base);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
+                g2.setColor(new Color(199, 210, 254));
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
         btn.setFont(FUENTE_NEGRITA);
         btn.setForeground(INDIGO_OSCURO);
         btn.setBackground(new Color(238, 242, 255));
         btn.setFocusPainted(false);
-        btn.setOpaque(true);
+        btn.setBorderPainted(false);
+        btn.setContentAreaFilled(false);
+        btn.setOpaque(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btn.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(199, 210, 254), 1),
-                new EmptyBorder(8, 14, 8, 14)
-        ));
+        btn.setBorder(new EmptyBorder(8, 14, 8, 14));
         return btn;
     }
 
@@ -141,7 +164,24 @@ public final class EstilosFenix {
         header.setBackground(INDIGO_OSCURO);
         header.setForeground(Color.WHITE);
         header.setReorderingAllowed(false);
-        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 34));
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 36));
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable t, Object val, boolean sel,
+                                                           boolean focus, int row, int col) {
+                JLabel l = (JLabel) super.getTableCellRendererComponent(t, val, sel, focus, row, col);
+                l.setOpaque(true);
+                l.setBackground(INDIGO_OSCURO);
+                l.setForeground(Color.WHITE);
+                l.setFont(FUENTE_NEGRITA);
+                l.setHorizontalAlignment(SwingConstants.LEFT);
+                l.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 1, new Color(67, 56, 202)),
+                        new EmptyBorder(6, 10, 6, 10)
+                ));
+                return l;
+            }
+        });
 
         DefaultTableCellRenderer pad = new DefaultTableCellRenderer() {
             @Override
@@ -156,9 +196,6 @@ public final class EstilosFenix {
         tabla.setDefaultRenderer(Object.class, pad);
     }
 
-    /**
-     * Carga una imagen remota (Supabase Storage) escalada con caché o genera un arte colorido de respaldo.
-     */
     public static ImageIcon obtenerImagenProducto(String url, String marca, String modelo, String categoria, int w, int h) {
         String key = (url == null ? "" : url) + "|" + marca + "|" + modelo + "|" + w + "x" + h;
         if (CACHE_IMAGENES.containsKey(key)) return CACHE_IMAGENES.get(key);

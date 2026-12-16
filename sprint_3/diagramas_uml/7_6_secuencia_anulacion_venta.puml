@@ -1,0 +1,39 @@
+@startuml 7_6_Secuencia_Anulacion_Venta
+autonumber
+skinparam shadowing false
+
+title Secuencia para RF-VEN-06 / RF-FAC-04: Anular Venta, Devolver Stock y Anular Factura
+
+actor "Administrador" as A
+boundary "GUI: AdminFrame" as GUI
+control "DP: FenixSupabaseService" as DP
+database "MD: SupabaseClient\n(RPC PostgreSQL)" as MD
+
+A -> GUI : Selecciona venta "Confirmada" y presiona "Anular Venta"
+activate GUI
+
+GUI --> A : Solicita motivo obligatorio de anulación
+A -> GUI : Ingresa motivo y confirma
+
+GUI -> DP : anularVentaYDevolverStock(ventaId, motivo)
+activate DP
+
+DP -> MD : RPC anular_venta_y_devolver_stock(ventaId, motivo)
+activate MD
+
+alt Venta en estado "Confirmada"
+  MD -> MD : Cambia venta a estado "Anulada"\nReingresa stock a productos (RF-INV-04)\nRegistra DEVOLUCION_VENTA en Kárdex (RF-INV-05)\nAnula factura vinculada con motivo (RF-FAC-04)
+  MD --> DP : Transacción ACID completada (COMMIT)
+  deactivate MD
+  DP --> GUI : Anulación y devolución exitosas
+  deactivate DP
+  GUI -> GUI : Refrescar Ventas, Inventario, Kárdex y Facturas
+  GUI --> A : Mensaje: "Venta anulada y stock devuelto al inventario"
+else Venta ya anulada previamente
+  MD --> DP : Error: "La venta ya se encuentra anulada"
+  DP --> GUI : Notifica error
+  GUI --> A : Alerta: "No se puede anular una venta ya anulada"
+end
+
+deactivate GUI
+@enduml

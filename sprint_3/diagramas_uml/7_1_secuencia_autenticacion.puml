@@ -1,0 +1,44 @@
+@startuml 7_1_Secuencia_Autenticacion_Roles
+autonumber
+skinparam shadowing false
+
+title Secuencia para RF-SEG-02: Iniciar Sesión y Enrutamiento por Rol
+
+actor "Usuario\n(Admin / Cliente)" as U
+boundary "GUI: PortalInicioFrame" as GUI
+control "DP: FenixSupabaseService" as DP
+database "MD: SupabaseClient\n(Auth + PostgreSQL)" as MD
+
+U -> GUI : Selecciona portal, ingresa correo y contraseña\ny presiona "Ingresar"
+activate GUI
+
+GUI -> DP : iniciarSesion(correo, password)
+activate DP
+
+DP -> MD : POST /auth/v1/token (grant_type=password)
+activate MD
+
+alt Credenciales válidas
+  MD --> DP : JWT access_token + user_id
+  DP -> MD : RPC mi_perfil() con Bearer JWT
+  MD --> DP : PerfilSesion (tipo: ADMIN / CLIENTE, rol, datos)
+  deactivate MD
+
+  DP --> GUI : PerfilSesion autenticado
+  deactivate DP
+
+  alt tipo == "ADMIN" (admin@fenix.com)
+    GUI -> GUI : Abre AdminFrame(service)
+    GUI --> U : Muestra Panel Administrativo completo
+  else tipo == "CLIENTE" (diego@gmail.com)
+    GUI -> GUI : Abre ClienteFrame(service)
+    GUI --> U : Muestra Tienda Electrónica y Mis Facturas
+  end
+else Credenciales inválidas
+  MD --> DP : HTTP 400 / 401 (Invalid login credentials)
+  DP --> GUI : Lanza excepción de autenticación
+  GUI --> U : Alerta roja: "Correo o contraseña incorrectos"
+end
+
+deactivate GUI
+@enduml

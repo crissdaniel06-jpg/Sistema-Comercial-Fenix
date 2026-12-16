@@ -1,0 +1,65 @@
+@startuml 6_2_3_Capa_MD
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide circle
+
+title 6.2.3 Capa MD - Manejo de Datos y Persistencia en Supabase
+
+package "com.fenix.dp" #EAFAF1 {
+  class FenixSupabaseService {
+    - client : SupabaseClient
+    + confirmarVentaYFacturar(cliId, items) : Map
+    + subirImagenProducto(archivo, sku) : String
+    + exportarFacturaPdf(factura, dest) : File
+  }
+}
+
+package "com.fenix.md (Manejo de Datos)" #FEF9E7 {
+  class SupabaseClient {
+    - baseUrl : String
+    - apiKey : String
+    - accessToken : String
+    - http : HttpClient
+    + estaAutenticado() : boolean
+    + iniciarSesion(correo, pass) : Map
+    + registrarCliente(correo, pass, meta) : Map
+    + cerrarSesion() : void
+    + restGetLista(recurso, query) : List
+    + restInsert(recurso, body) : Map
+    + restUpsert(recurso, body, onConflict) : Map
+    + restUpdate(recurso, filtro, body) : void
+    + rpc(funcion, params) : Object
+    + rpcObjeto(funcion, params) : Map
+    + subirImagenProducto(archivo, ruta) : String
+  }
+}
+
+package "com.fenix.util" #F5EEF8 {
+  class JsonUtil {
+    + {static} parse(json) : Object
+    + {static} parseObject(json) : Map
+    + {static} parseList(json) : List
+    + {static} stringify(obj) : String
+  }
+
+  class FacturaPdfGenerator {
+    + {static} generarDesdeMapa(factura, destino) : File
+  }
+}
+
+database "Supabase Cloud\n(PostgreSQL + RLS + RPC\n+ Auth + Storage)" as SB #E8F8F5
+
+FenixSupabaseService --> SupabaseClient : invoca REST / RPC / Storage
+FenixSupabaseService ..> FacturaPdfGenerator : genera comprobante PDF
+SupabaseClient ..> JsonUtil : serializa / deserializa JSON
+SupabaseClient --> SB : HTTPS (JWT Bearer + apikey)
+
+note right of SB
+  Proyecto: sistema-comercial-fenix
+  - 13 tablas + 2 vistas con RLS
+  - 7 funciones RPC ACID
+  - Bucket: productos-imagenes
+end note
+
+@enduml

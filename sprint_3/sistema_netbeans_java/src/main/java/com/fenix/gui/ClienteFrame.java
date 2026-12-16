@@ -13,15 +13,6 @@ import java.io.File;
 import java.util.*;
 import java.util.List;
 
-/**
- * Portal Cliente colorido y didáctico en Java Swing (NetBeans).
- * Permite a diego@gmail.com (o cualquier cliente registrado):
- * 1) Explorar el catálogo con fotos reales desde Supabase Storage,
- * 2) Armar su carrito con validación de stock y cálculo de IVA,
- * 3) Confirmar compra emitiendo factura automática,
- * 4) Pagar sus propias facturas y exportar el comprobante PDF,
- * 5) Actualizar su perfil personal.
- */
 public class ClienteFrame extends JFrame {
     private final FenixSupabaseService service;
     private double ivaPct = 15.0;
@@ -66,7 +57,7 @@ public class ClienteFrame extends JFrame {
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(EstilosFenix.FONDO);
 
-        // Barra superior degradada cyan → índigo → fucsia
+        // Barra superior
         EstilosFenix.GradientPanel top = new EstilosFenix.GradientPanel(EstilosFenix.CYAN, EstilosFenix.FUCSIA);
         top.setLayout(new BorderLayout(12, 0));
         top.setBorder(new EmptyBorder(14, 22, 14, 22));
@@ -102,7 +93,7 @@ public class ClienteFrame extends JFrame {
         top.add(der, BorderLayout.EAST);
         root.add(top, BorderLayout.NORTH);
 
-        // Pestañas principales didácticas
+        // Pestanas
         JTabbedPane tabs = new JTabbedPane();
         tabs.setFont(EstilosFenix.FUENTE_SUBTITULO);
         tabs.addTab("  Tienda y Carrito  ", construirTabTienda());
@@ -123,7 +114,7 @@ public class ClienteFrame extends JFrame {
                 "Todas las fotos son cargadas por el Administrador en Supabase Storage. Al confirmar tu compra se descuenta el stock automáticamente.",
                 EstilosFenix.CYAN), BorderLayout.NORTH);
 
-        // Lado izquierdo: filtros + catálogo en tarjetas
+        // Catalogo
         JPanel izq = new JPanel(new BorderLayout(0, 10));
         izq.setOpaque(false);
         JPanel filtros = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
@@ -146,7 +137,7 @@ public class ClienteFrame extends JFrame {
         izq.add(filtros, BorderLayout.NORTH);
         izq.add(scrollGrid, BorderLayout.CENTER);
 
-        // Lado derecho: Carrito interactivo
+        // Carrito
         JPanel cart = new JPanel(new BorderLayout(0, 10));
         cart.setBackground(Color.WHITE);
         cart.setPreferredSize(new Dimension(345, 0));

@@ -1,0 +1,46 @@
+@startuml 7_4_Secuencia_Compras_Recepcion
+autonumber
+skinparam shadowing false
+
+title Secuencia para RF-COM-02 / RF-COM-03 / RF-COM-04: Emitir y Recibir Orden de Compra
+
+actor "Administrador" as A
+boundary "GUI: AdminFrame" as GUI
+control "DP: FenixSupabaseService" as DP
+database "MD: SupabaseClient\n(RPC PostgreSQL)" as MD
+
+A -> GUI : Selecciona proveedor, producto, cantidad, costo\ny presiona "Emitir Orden"
+activate GUI
+
+GUI -> DP : crearOrdenCompra(proveedorId, productoId, cantidad, costoUnit)
+activate DP
+DP -> MD : RPC crear_orden_compra(...)
+activate MD
+MD --> DP : Orden creada (numero_orden, estado="Emitida")
+deactivate MD
+DP --> GUI : Datos de la orden emitida
+deactivate DP
+GUI --> A : Mensaje: "Orden de compra emitida correctamente"
+
+A -> GUI : Selecciona orden "Emitida" y presiona "Confirmar Recepción"
+GUI -> DP : recibirOrdenCompra(compraId, actualizarCostos)
+activate DP
+DP -> MD : RPC recibir_orden_compra(compraId, actualizarCostos)
+activate MD
+
+alt Estado actual == "Emitida"
+  MD -> MD : Cambia estado a "Recibida" y fecha_recepcion\nIncrementa stock_actual (RF-INV-04)\nRegistra ENTRADA_COMPRA en Kárdex (RF-INV-05)\nActualiza precio_costo si aplica (RF-COM-04)
+  MD --> DP : Transacción ACID confirmada (COMMIT)
+  deactivate MD
+  DP --> GUI : Recepción confirmada
+  deactivate DP
+  GUI -> GUI : Refrescar Compras, Inventario y Kárdex
+  GUI --> A : Mensaje: "Mercadería recibida e ingresada al inventario"
+else Orden ya recibida o anulada
+  MD --> DP : Error: "Solo se pueden recibir órdenes en estado Emitida"
+  DP --> GUI : Notifica conflicto de estado
+  GUI --> A : Alerta: "La orden ya fue procesada anteriormente"
+end
+
+deactivate GUI
+@enduml

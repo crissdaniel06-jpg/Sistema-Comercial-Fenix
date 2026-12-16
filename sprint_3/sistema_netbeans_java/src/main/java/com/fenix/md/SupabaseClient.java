@@ -16,10 +16,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Capa de Manejo de Datos (MD) conectada a Supabase (PostgreSQL + Auth + Storage)
- * mediante HTTPS estándar usando java.net.http.HttpClient (cero dependencias externas).
- */
 public class SupabaseClient {
     public static final String SUPABASE_URL = "https://bokjlzkmaoyncflzicsv.supabase.co";
     public static final String PUBLISHABLE_KEY = "sb_publishable_eeFKg788Wmhx-k7H5Xwr5A_syMWwc6V";
@@ -93,7 +89,7 @@ public class SupabaseClient {
         return data;
     }
 
-    // ======================== POSTGREST (TABLAS Y VISTAS) ========================
+    // Consultas REST
 
     public List<Map<String, Object>> restGetLista(String tablaYQuery) throws IOException {
         HttpRequest req = baseBuilder("/rest/v1/" + tablaYQuery)
@@ -128,7 +124,7 @@ public class SupabaseClient {
         }
     }
 
-    // ======================== RPC TRANSACCIONALES ACID ========================
+    // Funciones RPC
 
     public Object rpc(String nombreFuncion, Map<String, Object> parametros) throws IOException {
         HttpResponse<String> resp = enviarJson("POST", "/rest/v1/rpc/" + nombreFuncion, parametros, true, null);
@@ -144,7 +140,7 @@ public class SupabaseClient {
         return (res instanceof Map) ? (Map<String, Object>) res : new LinkedHashMap<>();
     }
 
-    // ======================== SUPABASE STORAGE (SOLO ADMIN) ========================
+    // Storage
 
     public String subirImagenProducto(File archivo, String sku) throws IOException {
         if (archivo == null || !archivo.exists()) {
@@ -179,7 +175,7 @@ public class SupabaseClient {
         return URLEncoder.encode(val, StandardCharsets.UTF_8);
     }
 
-    // ======================== INTERNOS ========================
+    // Metodos internos
 
     private HttpRequest.Builder baseBuilder(String path) {
         HttpRequest.Builder b = HttpRequest.newBuilder()

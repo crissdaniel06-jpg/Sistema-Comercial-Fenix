@@ -1,0 +1,47 @@
+@startuml 7_2_Secuencia_Producto_Imagen
+autonumber
+skinparam shadowing false
+
+title Secuencia para RF-INV-02 / RF-INV-08: Registrar Producto Electrónico y Subir Imagen
+
+actor "Administrador" as A
+boundary "GUI: AdminFrame" as GUI
+control "DP: FenixSupabaseService" as DP
+database "MD: SupabaseClient\n(Storage + PostgreSQL)" as MD
+
+A -> GUI : Completa SKU, nombre, marca, modelo, garantía,\nprecios y selecciona foto en JFileChooser
+activate GUI
+
+opt Administrador adjuntó imagen (RF-INV-08)
+  GUI -> DP : subirImagenProducto(archivo, sku)
+  activate DP
+  DP -> MD : POST /storage/v1/object/productos-imagenes/{sku}
+  activate MD
+  MD --> DP : URL pública de la imagen (RLS es_admin() OK)
+  deactivate MD
+  DP --> GUI : imagenUrl
+  deactivate DP
+end
+
+A -> GUI : Presiona "Guardar Producto"
+GUI -> DP : guardarProducto(id, sku, nombre, marca, modelo, ..., imagenUrl)
+activate DP
+
+DP -> MD : POST/PATCH /rest/v1/productos
+activate MD
+
+alt SKU único y datos válidos
+  MD --> DP : Registro guardado en tabla productos
+  deactivate MD
+  DP --> GUI : Confirmación de guardado
+  deactivate DP
+  GUI -> GUI : Refrescar tabla de inventario
+  GUI --> A : Mensaje verde: "Producto electrónico guardado con éxito"
+else SKU duplicado o error de validación
+  MD --> DP : HTTP 409 Conflict (SKU duplicado)
+  DP --> GUI : Notifica error de duplicado
+  GUI --> A : Alerta: "El código SKU ya se encuentra registrado"
+end
+
+deactivate GUI
+@enduml

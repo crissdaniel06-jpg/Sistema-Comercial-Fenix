@@ -8,11 +8,6 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
-/**
- * Pantalla previa de bienvenida y acceso didáctico (NetBeans Swing).
- * Permite elegir claramente entre el Portal Administrador (admin@fenix.com)
- * y el Portal Cliente (diego@gmail.com o registro de nuevos clientes).
- */
 public class PortalInicioFrame extends JFrame {
     private final FenixSupabaseService service;
     private final JTextField txtCorreo = new JTextField(20);
@@ -33,7 +28,7 @@ public class PortalInicioFrame extends JFrame {
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(EstilosFenix.FONDO);
 
-        // ===== ENCABEZADO HERO COLORIDO =====
+        // Encabezado
         EstilosFenix.GradientPanel hero = new EstilosFenix.GradientPanel(EstilosFenix.INDIGO, EstilosFenix.FUCSIA);
         hero.setLayout(new BorderLayout(0, 6));
         hero.setBorder(new EmptyBorder(24, 32, 24, 32));
@@ -55,12 +50,12 @@ public class PortalInicioFrame extends JFrame {
         hero.add(lblGuia, BorderLayout.SOUTH);
         root.add(hero, BorderLayout.NORTH);
 
-        // ===== CONTENIDO CENTRAL: 3 TARJETAS DIDÁCTICAS =====
+        // Tarjetas
         JPanel centro = new JPanel(new GridLayout(1, 3, 18, 18));
         centro.setBackground(EstilosFenix.FONDO);
         centro.setBorder(new EmptyBorder(24, 28, 24, 28));
 
-        // Tarjeta 1: Administrador
+        // Admin
         JPanel cardAdmin = crearTarjetaPerfil(
                 "PORTAL ADMINISTRADOR",
                 "Gestión Total e Imágenes",
@@ -79,7 +74,7 @@ public class PortalInicioFrame extends JFrame {
                 }
         );
 
-        // Tarjeta 2: Cliente
+        // Cliente
         JPanel cardCliente = crearTarjetaPerfil(
                 "PORTAL CLIENTE",
                 "Tienda Electrónica y Facturas",
@@ -98,7 +93,7 @@ public class PortalInicioFrame extends JFrame {
                 }
         );
 
-        // Tarjeta 3: Login manual + Registro Cliente
+        // Login y registro
         JPanel cardAuth = new JPanel(new BorderLayout(0, 10));
         cardAuth.setBackground(Color.WHITE);
         cardAuth.setBorder(BorderFactory.createCompoundBorder(
@@ -118,7 +113,7 @@ public class PortalInicioFrame extends JFrame {
         centro.add(cardAuth);
         root.add(centro, BorderLayout.CENTER);
 
-        // Pie didáctico
+        // Pie
         JLabel footer = new JLabel("Consejo: Solo la cuenta admin@fenix.com puede subir imágenes y modificar el catálogo; los clientes @gmail.com solo pueden comprar y consultar sus facturas.", SwingConstants.CENTER);
         footer.setFont(EstilosFenix.FUENTE_PEQUENA);
         footer.setForeground(EstilosFenix.TEXTO_SUAVE);

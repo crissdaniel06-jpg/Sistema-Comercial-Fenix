@@ -9,6 +9,7 @@ facturas_pdf/
 .vscode/
 .DS_Store
 Thumbs.db
+~$*
 
 # Carpeta temporal anterior (ya movida a sprint_2/documentacion_scrum/)
 scrum_sprint2/
